@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6f2ea"/>
+      <stop offset="55%" stop-color="#efe6d5"/>
+      <stop offset="100%" stop-color="#e4d6be"/>
+    </linearGradient>
+    <radialGradient id="sun1" cx="76%" cy="38%" r="42%">
+      <stop offset="0%" stop-color="#c26d3a" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#3f6b4b" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#f6f2ea" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg1)"/>
+  <rect width="1280" height="720" fill="url(#sun1)"/>
+  <!-- Minimalist architectural window light rays -->
+  <polygon points="720,0 1280,0 1280,460 880,720 620,720" fill="#ffffff" opacity="0.28"/>
+  <!-- Decorative flavor wheel rings on right -->
+  <g transform="translate(950,350)" fill="none" stroke="#2b1d14">
+    <circle r="240" stroke-opacity="0.1" stroke-width="1.5" stroke-dasharray="6 8"/>
+    <circle r="185" stroke-opacity="0.14" stroke-width="1.5"/>
+    <circle r="128" stroke="#c26d3a" stroke-opacity="0.28" stroke-width="2"/>
+  </g>
+  <!-- Copper Gooseneck Pour-Over Kettle -->
+  <g transform="translate(720,230)">
+    <path d="M120 110 C185 110 195 22 232 28 C246 31 242 52 225 56" fill="none" stroke="#c26d3a" stroke-width="13" stroke-linecap="round"/>
+    <path d="M35 160 L52 48 L128 48 L145 160 Z" fill="#c26d3a"/>
+    <path d="M52 48 L128 48 L138 160 L90 160 Z" fill="#a6572a" opacity="0.45"/>
+    <ellipse cx="90" cy="48" rx="38" ry="9" fill="#d98752"/>
+    <circle cx="90" cy="36" r="8" fill="#2b1d14"/>
+    <path d="M40 72 C8 74 4 134 38 142" fill="none" stroke="#2b1d14" stroke-width="10" stroke-linecap="round"/>
+    <!-- Pouring water arc -->
+    <path d="M236 46 Q256 96 254 172" fill="none" stroke="#7ea690" stroke-width="4" stroke-dasharray="8 5" opacity="0.85"/>
+  </g>
+  <!-- V60 Ceramic Dripper & Glass Server -->
+  <g transform="translate(915,385)">
+    <polygon points="10,0 110,0 78,66 42,66" fill="#fffdf9" stroke="#2b1d14" stroke-width="3"/>
+    <line x1="28" y1="16" x2="92" y2="16" stroke="#c26d3a" stroke-width="2" opacity="0.5"/>
+    <path d="M34 66 L86 66 L104 166 Q60 176 16 166 Z" fill="#ffffff" fill-opacity="0.55" stroke="#2b1d14" stroke-width="3"/>
+    <path d="M24 126 Q60 118 96 126 L102 162 Q60 172 18 162 Z" fill="#5c2d16" opacity="0.88"/>
+    <path d="M92 84 C124 84 124 146 98 148" fill="none" stroke="#2b1d14" stroke-width="5"/>
+  </g>
+  <!-- Matcha Stoneware Chawan Bowl -->
+  <g transform="translate(1055,455)">
+    <path d="M0 30 Q0 105 68 105 Q136 105 136 30 Z" fill="#2b1d14"/>
+    <ellipse cx="68" cy="30" rx="68" ry="18" fill="#3f6b4b"/>
+    <ellipse cx="68" cy="30" rx="54" ry="12" fill="#659e6d" opacity="0.72"/>
+    <ellipse cx="52" cy="27" rx="22" ry="5" fill="#a7d7a9" opacity="0.45"/>
+  </g>
+  <!-- Roasted Beans & Tea Leaves accents -->
+  <g fill="#4a2815" opacity="0.75">
+    <ellipse cx="755" cy="545" rx="14" ry="9" transform="rotate(-24 755 545)"/>
+    <ellipse cx="788" cy="566" rx="13" ry="8" transform="rotate(18 788 566)"/>
+    <ellipse cx="826" cy="548" rx="12" ry="8" transform="rotate(-12 826 548)"/>
+  </g>
+  <g fill="#3f6b4b" opacity="0.8">
+    <path d="M1070 360 Q1110 318 1152 340 Q1116 378 1070 360 Z"/>
+    <path d="M1118 395 Q1165 368 1192 396 Q1148 418 1118 395 Z"/>
+  </g>
+</svg>

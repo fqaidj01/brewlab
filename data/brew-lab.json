@@ -1,0 +1,1172 @@
+{
+  "updatedAt": "2026-12-07",
+  "cats": [
+    {
+      "id": "single_origin",
+      "name": "精品手冲单品豆",
+      "accent": "#c26d3a"
+    },
+    {
+      "id": "espresso_bar",
+      "name": "意式浓缩与特调",
+      "accent": "#7c2d12"
+    },
+    {
+      "id": "green_white",
+      "name": "中国绿茶与白茶",
+      "accent": "#3f6b4b"
+    },
+    {
+      "id": "oolong_black",
+      "name": "乌龙岩茶与红茶",
+      "accent": "#b45309"
+    },
+    {
+      "id": "aged_matcha",
+      "name": "普洱陈茶与日本抹茶",
+      "accent": "#15803d"
+    }
+  ],
+  "items": [
+    {
+      "id": "BR-01",
+      "rank": 1,
+      "cat": "single_origin",
+      "title": "埃塞俄比亚 耶加雪菲（水洗）",
+      "en": "Ethiopia Yirgacheffe Washed",
+      "origin": "埃塞俄比亚·盖德奥",
+      "tempC": 92,
+      "ratio": "1:16",
+      "timeSec": 135,
+      "caffeine": 3,
+      "notes": [
+        "白桃",
+        "茉莉花",
+        "柠檬茶"
+      ],
+      "pitch": "精品手冲入坑第一杯！入口宛如盛夏冰镇柠檬茉莉花茶般清爽明亮。",
+      "brewTip": "中浅烘配 V60 滤杯，三段式注水总时长控制在 2分15秒，避免过度萃取苦涩。"
+    },
+    {
+      "id": "BR-02",
+      "rank": 2,
+      "cat": "single_origin",
+      "title": "巴拿马 翡翠庄园 瑰夏（绿标）",
+      "en": "Panama Hacienda La Esmeralda Geisha",
+      "origin": "巴拿马·波奎特",
+      "tempC": 93,
+      "ratio": "1:16",
+      "timeSec": 140,
+      "caffeine": 3,
+      "notes": [
+        "佛手柑",
+        "橙花",
+        "蜂蜜乌龙"
+      ],
+      "pitch": "世界咖啡拍卖王座常客，干香如香水般爆炸的佛手柑与清甜白花香。",
+      "brewTip": "水温 92–93°C 轻柔小水流画圈，放凉至 55°C 时甜感与茶韵达到巅峰。"
+    },
+    {
+      "id": "BR-03",
+      "rank": 3,
+      "cat": "single_origin",
+      "title": "肯尼亚 AA 涅里（水洗）",
+      "en": "Kenya AA Nyeri",
+      "origin": "肯尼亚中部高地",
+      "tempC": 92,
+      "ratio": "1:15",
+      "timeSec": 145,
+      "caffeine": 3,
+      "notes": [
+        "黑醋栗",
+        "圣女果",
+        "西柚"
+      ],
+      "pitch": "标志性的多汁莓果酸质与饱满糖浆质感，做成冰手冲简直像现榨黑加仑果汁。",
+      "brewTip": "推荐日式急冷冰手冲：下壶放 100g 冰块，15g 粉用 135g 热水萃取。"
+    },
+    {
+      "id": "BR-04",
+      "rank": 4,
+      "cat": "single_origin",
+      "title": "哥伦比亚 粉红波旁",
+      "en": "Colombia Pink Bourbon",
+      "origin": "哥伦比亚·慧兰",
+      "tempC": 91,
+      "ratio": "1:15",
+      "timeSec": 135,
+      "caffeine": 3,
+      "notes": [
+        "粉红葡萄柚",
+        "焦糖",
+        "玫瑰"
+      ],
+      "pitch": "红黄波旁自然杂交的珍稀品种，酸甜平衡度极高，冷热皆宜不挑手法。",
+      "brewTip": "适合蛋糕滤杯（Kalita Wave）提升醇厚度与焦糖尾韵。"
+    },
+    {
+      "id": "BR-05",
+      "rank": 5,
+      "cat": "single_origin",
+      "title": "危地马拉 安提瓜 火山庄园",
+      "en": "Guatemala Antigua",
+      "origin": "危地马拉火山谷",
+      "tempC": 90,
+      "ratio": "1:15",
+      "timeSec": 140,
+      "caffeine": 3,
+      "notes": [
+        "黑巧克力",
+        "烤榛果",
+        "微烟熏"
+      ],
+      "pitch": "中烘爱好者的心头好！火山灰土壤赋予极佳的坚果可可甜感与丝滑醇厚。",
+      "brewTip": "水温略降至 89–90°C，磨豆稍粗可突出奶油巧克力风味。"
+    },
+    {
+      "id": "BR-06",
+      "rank": 6,
+      "cat": "single_origin",
+      "title": "哥斯达黎加 塔拉珠 黑蜜处理",
+      "en": "Costa Rica Tarrazú Black Honey",
+      "origin": "哥斯达黎加",
+      "tempC": 90,
+      "ratio": "1:15",
+      "timeSec": 135,
+      "caffeine": 3,
+      "notes": [
+        "熟芒果",
+        "太妃糖",
+        "蜜饯"
+      ],
+      "pitch": "保留大部分果胶慢晒的蜜处理法，甜感高到像加了半勺蜂蜜般圆润顺口。",
+      "brewTip": "中烘度避免水温超过 91°C，尾段提早截流防杂味。"
+    },
+    {
+      "id": "BR-07",
+      "rank": 7,
+      "cat": "single_origin",
+      "title": "中国云南 保山/普洱 铁皮卡与卡蒂姆",
+      "en": "Yunnan Specialty Washed/Natural",
+      "origin": "中国·云南高黎贡山",
+      "tempC": 90,
+      "ratio": "1:15",
+      "timeSec": 135,
+      "caffeine": 3,
+      "notes": [
+        "红糖",
+        "红茶",
+        "梅子干"
+      ],
+      "pitch": "近年突飞猛进的国产精品之光！高海拔精致水洗与酒桶发酵带来惊艳梅果茶甜。",
+      "brewTip": "中烘手冲或做冰美式都很稳，高甜度零酸涩极度友好。"
+    },
+    {
+      "id": "BR-08",
+      "rank": 8,
+      "cat": "single_origin",
+      "title": "印尼 曼特宁 黄金鼎上",
+      "en": "Sumatra Golden Mandheling",
+      "origin": "印尼·苏门答腊",
+      "tempC": 86,
+      "ratio": "1:14",
+      "timeSec": 150,
+      "caffeine": 4,
+      "notes": [
+        "草本香料",
+        "奶油可可",
+        "雪松"
+      ],
+      "pitch": "标志性湿刨法造就的低酸厚重酒体，深烘控与清晨提神党的最爱。",
+      "brewTip": "法兰绒滤布＋85°C 低温慢冲，口感如黑巧克力丝绒般厚实。"
+    },
+    {
+      "id": "BR-09",
+      "rank": 9,
+      "cat": "single_origin",
+      "title": "巴西 喜拉多 日晒黄波旁",
+      "en": "Brazil Cerrado Yellow Bourbon",
+      "origin": "巴西米纳斯吉拉斯",
+      "tempC": 89,
+      "ratio": "1:15",
+      "timeSec": 130,
+      "caffeine": 3,
+      "notes": [
+        "烤花生",
+        "牛奶巧克力",
+        "低酸甜"
+      ],
+      "pitch": "温和零攻击性的坚果甜香，无论是单品手冲还是拿铁拼配底豆都极百搭。",
+      "brewTip": "新手闭眼入的日常口粮豆，加燕麦奶或冰牛奶都超香。"
+    },
+    {
+      "id": "BR-10",
+      "rank": 10,
+      "cat": "single_origin",
+      "title": "牙买加 蓝山一号",
+      "en": "Jamaica Blue Mountain No.1",
+      "origin": "牙买加蓝山",
+      "tempC": 89,
+      "ratio": "1:15",
+      "timeSec": 135,
+      "caffeine": 3,
+      "notes": [
+        "均衡坚果",
+        "清雅花香",
+        "甘蔗甜"
+      ],
+      "pitch": "以酸、苦、甜、醇四维极致平衡闻名百年，干净度与回甘极其温润。",
+      "brewTip": "使用虹吸壶或锥形滤杯 88–90°C 萃取，细品其丝滑无杂味尾韵。"
+    },
+    {
+      "id": "BR-11",
+      "rank": 11,
+      "cat": "single_origin",
+      "title": "卢旺达 波旁（水洗）",
+      "en": "Rwanda Bourbon",
+      "origin": "卢旺达千丘之国",
+      "tempC": 92,
+      "ratio": "1:16",
+      "timeSec": 135,
+      "caffeine": 3,
+      "notes": [
+        "红茶",
+        "血橙",
+        "无花果"
+      ],
+      "pitch": "类似红茶般的优雅顺滑口感，伴随温暖香料与甜橙果汁感。",
+      "brewTip": "V60 三段注水，放温后水果甜感更明显。"
+    },
+    {
+      "id": "BR-12",
+      "rank": 12,
+      "cat": "single_origin",
+      "title": "也门 摩卡 马塔里（日晒）",
+      "en": "Yemen Mocha Mattari",
+      "origin": "也门高地",
+      "tempC": 90,
+      "ratio": "1:15",
+      "timeSec": 140,
+      "caffeine": 3,
+      "notes": [
+        "红酒发酵",
+        "肉桂可可",
+        "果干"
+      ],
+      "pitch": "人类最早的咖啡港口传奇！野性狂放的红酒果干与浓郁可可香气独一无二。",
+      "brewTip": "因豆粒大小不均，研磨后建议轻筛去极细粉再冲煮。"
+    },
+    {
+      "id": "BR-13",
+      "rank": 13,
+      "cat": "espresso_bar",
+      "title": "澳白（Flat White）",
+      "en": "Flat White",
+      "origin": "澳大利亚/新西兰",
+      "tempC": 93,
+      "ratio": "1:2+微奶泡",
+      "timeSec": 28,
+      "caffeine": 4,
+      "notes": [
+        "浓缩焦糖",
+        "丝绒薄奶泡",
+        "咖啡味浓"
+      ],
+      "pitch": "比拿铁奶量少、奶泡更薄更绵密，每一口都能喝到浓郁油脂与焦糖牛奶完美融合。",
+      "brewTip": "用 36g 双份 Ristretto 精粹浓缩配 110ml 60°C 丝滑微奶泡最佳。"
+    },
+    {
+      "id": "BR-14",
+      "rank": 14,
+      "cat": "espresso_bar",
+      "title": "冰博克 Dirty（脏咖啡）",
+      "en": "Iced Dirty Espresso",
+      "origin": "日本/中国精品馆",
+      "tempC": 93,
+      "ratio": "冰奶+热浓缩",
+      "timeSec": 26,
+      "caffeine": 4,
+      "notes": [
+        "冰火分层",
+        "太妃糖奶香",
+        "大口直饮"
+      ],
+      "pitch": "绝对不要搅拌！一大口喝下去同时感受滚烫浓缩油脂与冰凉厚重提纯牛奶在嘴里炸开。",
+      "brewTip": "玻璃杯提前冷冻，倒入 120ml 冰博克奶，萃取头直接贴近液面直落双份浓缩。"
+    },
+    {
+      "id": "BR-15",
+      "rank": 15,
+      "cat": "espresso_bar",
+      "title": "经典卡布奇诺",
+      "en": "Traditional Cappuccino",
+      "origin": "意大利",
+      "tempC": 93,
+      "ratio": "1:1:1 黄金比",
+      "timeSec": 28,
+      "caffeine": 3,
+      "notes": [
+        "绵密厚奶泡",
+        "烤面包香",
+        "经典早餐"
+      ],
+      "pitch": "浓缩、热奶与丰盈微甜奶泡精确 1:1:1，绵厚奶泡挂唇是意式晨间仪式感。",
+      "brewTip": "打发奶泡温度不超过 62°C 保留乳糖天然甜感，可轻撒少许可可粉。"
+    },
+    {
+      "id": "BR-16",
+      "rank": 16,
+      "cat": "espresso_bar",
+      "title": "冰美式（Iced Americano）",
+      "en": "Iced Americano",
+      "origin": "全球职场续命",
+      "tempC": 93,
+      "ratio": "浓缩+冰水",
+      "timeSec": 27,
+      "caffeine": 4,
+      "notes": [
+        "清爽黑巧",
+        "极速提神",
+        "零糖低卡"
+      ],
+      "pitch": "当代打工人清晨开机第一按钮！选用果香拼配豆做冰美式完全不苦且带柑橘甜。",
+      "brewTip": "先加满冰块与 150ml 冷水再淋浓缩，能保留完整金色 Crema 油脂。"
+    },
+    {
+      "id": "BR-17",
+      "rank": 17,
+      "cat": "espresso_bar",
+      "title": "柑橘冷萃（Cold Brew）",
+      "en": "Citrus Cold Brew",
+      "origin": "美国/全球夏季",
+      "tempC": 4,
+      "ratio": "1:12 冷泡",
+      "timeSec": 43200,
+      "caffeine": 5,
+      "notes": [
+        "低酸顺滑",
+        "酒香可可",
+        "超高咖啡因"
+      ],
+      "pitch": "冷水慢泡 12 小时几乎零苦涩与低刺激酸，但注意因为粉水比浓，咖啡因往往比美式更高！",
+      "brewTip": "中粗研磨冰箱 4°C 浸泡 12 小时过滤，加一片新鲜甜橙或汤力水超绝。"
+    },
+    {
+      "id": "BR-18",
+      "rank": 18,
+      "cat": "espresso_bar",
+      "title": "维也纳阿芙佳朵（Affogato）",
+      "en": "Espresso Affogato",
+      "origin": "意大利",
+      "tempC": 93,
+      "ratio": "热浓缩+冰激凌",
+      "timeSec": 26,
+      "caffeine": 3,
+      "notes": [
+        "冰火甜品",
+        "香草奶香",
+        "焦苦平衡"
+      ],
+      "pitch": "一球冰凉马达加斯加香草冰淇淋淋上滚烫双份浓缩，下午三点最罪恶也最治愈的意式甜点。",
+      "brewTip": "冰淇淋碗提前冻硬，趁浓缩滚烫淋下立刻用小勺挖着吃。"
+    },
+    {
+      "id": "BR-19",
+      "rank": 19,
+      "cat": "espresso_bar",
+      "title": "橙汁冰美式 / 橘皮气泡美式",
+      "en": "Espresso Tonic / Orange",
+      "origin": "北欧/亚洲特调",
+      "tempC": 93,
+      "ratio": "浓缩+鲜橙/汤力",
+      "timeSec": 27,
+      "caffeine": 3,
+      "notes": [
+        "清新果酸",
+        "绵密气泡",
+        "夏日解暑"
+      ],
+      "pitch": "浅中烘浓缩遇上鲜榨橙汁或冰镇汤力水，花果香气成倍放大，喝不惯黑咖的人也能秒爱。",
+      "brewTip": "浓缩沿冰块缓慢倾倒可做出绝美分层，喝前轻搅两圈。"
+    },
+    {
+      "id": "BR-20",
+      "rank": 20,
+      "cat": "espresso_bar",
+      "title": "越南炼乳滴漏冰咖啡",
+      "en": "Cà Phê Sữa Đá",
+      "origin": "越南胡志明市",
+      "tempC": 92,
+      "ratio": "罗布斯塔+炼乳",
+      "timeSec": 240,
+      "caffeine": 5,
+      "notes": [
+        "浓烈焦苦",
+        "浓郁甜炼乳",
+        "东南亚街头"
+      ],
+      "pitch": "金属滴滴壶缓慢滴落浓黑深烘罗布斯塔咖啡，撞进杯底厚厚炼乳与碎冰，提神核弹！",
+      "brewTip": "滴滤完成后充分搅匀炼乳再倒入满杯冰块，甜苦交织极度过瘾。"
+    },
+    {
+      "id": "BR-21",
+      "rank": 21,
+      "cat": "espresso_bar",
+      "title": "希腊弗雷多冰浓缩（Freddo）",
+      "en": "Freddo Espresso",
+      "origin": "希腊雅典",
+      "tempC": 93,
+      "ratio": "双份浓缩高速冰打",
+      "timeSec": 30,
+      "caffeine": 4,
+      "notes": [
+        "绵密泡沫",
+        "清爽零奶",
+        "地中海夏日"
+      ],
+      "pitch": "把双份热浓缩加几块冰倒进高速搅拌机打出厚厚焦糖泡沫，零卡却有绵密如黑啤般的口感！",
+      "brewTip": "爱微甜可趁浓缩刚出炉加半勺糖融化后再与冰块高速打发。"
+    },
+    {
+      "id": "BR-22",
+      "rank": 22,
+      "cat": "espresso_bar",
+      "title": "爱尔兰威士忌奶油咖啡",
+      "en": "Irish Coffee",
+      "origin": "爱尔兰",
+      "tempC": 92,
+      "ratio": "手冲+威士忌+鲜奶油",
+      "timeSec": 150,
+      "caffeine": 3,
+      "notes": [
+        "微醺酒香",
+        "冰凉咸奶油",
+        "冬夜暖身"
+      ],
+      "pitch": "杯底焦糖与热黑咖融合爱尔兰威士忌，顶层轻铺一层未完全打发的冰凉鲜奶油，透过冷奶油喝热酒咖！",
+      "brewTip": "绝不搅拌！嘴唇贴着杯沿穿过冰凉丝滑奶油层直接品尝滚烫微醺咖啡。"
+    },
+    {
+      "id": "BR-23",
+      "rank": 23,
+      "cat": "espresso_bar",
+      "title": "土耳其铜壶沙煮咖啡",
+      "en": "Turkish Cezve Coffee",
+      "origin": "土耳其伊斯坦布尔",
+      "tempC": 95,
+      "ratio": "1:10 极细粉",
+      "timeSec": 120,
+      "caffeine": 4,
+      "notes": [
+        "极厚油脂",
+        "豆蔻香料",
+        "占卜茶渣"
+      ],
+      "pitch": "面粉般极细研磨的咖啡粉加冷水与一粒绿豆蔻放进铜壶小火起泡，连同细腻渣滓静置沉淀后品饮。",
+      "brewTip": "快沸腾冒沫瞬间立刻离火，等一分钟咖啡粉沉底后小口啜饮，切勿喝干底渣。"
+    },
+    {
+      "id": "BR-24",
+      "rank": 24,
+      "cat": "espresso_bar",
+      "title": "西班牙炼乳分层咖啡（Cortado/Bombón）",
+      "en": "Café Bombón",
+      "origin": "西班牙瓦伦西亚",
+      "tempC": 93,
+      "ratio": "1:1 浓缩+炼乳",
+      "timeSec": 26,
+      "caffeine": 3,
+      "notes": [
+        "视觉分层",
+        "浓郁焦糖甜",
+        "午后能量"
+      ],
+      "pitch": "透明小玻璃杯里一半浓白炼乳一半深棕浓缩，视觉极具几何美感，甜食控挚爱。",
+      "brewTip": "可加少量热奶泡升级为焦糖甜拿铁口感。"
+    },
+    {
+      "id": "BR-25",
+      "rank": 25,
+      "cat": "green_white",
+      "title": "明前西湖龙井",
+      "en": "Pre-Qingming West Lake Longjing",
+      "origin": "中国·浙江杭州",
+      "tempC": 85,
+      "ratio": "1:50 玻璃杯",
+      "timeSec": 60,
+      "caffeine": 2,
+      "notes": [
+        "嫩炒豆香",
+        "板栗鲜甜",
+        "鲜爽甘冽"
+      ],
+      "pitch": "中国绿茶头牌！清明前采摘的嫩芽手工辉锅炒出标志性清雅炒豆与兰花鲜爽。",
+      "brewTip": "切忌 100°C 沸水闷泡！82–85°C 温水高冲玻璃杯，赏芽叶亭亭玉立。"
+    },
+    {
+      "id": "BR-26",
+      "rank": 26,
+      "cat": "green_white",
+      "title": "洞庭碧螺春",
+      "en": "Dongting Biluochun",
+      "origin": "中国·江苏苏州",
+      "tempC": 80,
+      "ratio": "1:50 上投法",
+      "timeSec": 45,
+      "caffeine": 2,
+      "notes": [
+        "花果蜜香",
+        "毫香鲜甜",
+        "茶汤微浑"
+      ],
+      "pitch": "果树与茶树间作赋予天然花果芬芳，茶芽卷曲如螺且密布雪白细毫。",
+      "brewTip": "必用「上投法」：先倒 80°C 水再轻撒茶叶，看嫩芽如雪花漫天徐徐沉底。"
+    },
+    {
+      "id": "BR-27",
+      "rank": 27,
+      "cat": "green_white",
+      "title": "安吉白茶（实为绿茶）",
+      "en": "Anji White Tea",
+      "origin": "中国·浙江安吉",
+      "tempC": 82,
+      "ratio": "1:50 玻璃杯",
+      "timeSec": 50,
+      "caffeine": 2,
+      "notes": [
+        "超高氨基酸",
+        "鲜如鸡汤",
+        "零苦涩"
+      ],
+      "pitch": "氨基酸含量高达普通绿茶两倍以上！入口鲜爽甜润如山泉玉露，几乎零苦涩感。",
+      "brewTip": "非常适合平时怕喝茶苦涩或伤胃的新手日常饮用。"
+    },
+    {
+      "id": "BR-28",
+      "rank": 28,
+      "cat": "green_white",
+      "title": "黄山毛峰（特级）",
+      "en": "Huangshan Maofeng",
+      "origin": "中国·安徽黄山",
+      "tempC": 85,
+      "ratio": "1:50 盖碗/杯",
+      "timeSec": 55,
+      "caffeine": 2,
+      "notes": [
+        "高山兰香",
+        "清甜回甘",
+        "汤色微黄"
+      ],
+      "pitch": "高山云雾滋养出的清幽玉兰花香，三泡之后甘甜清冽依然持久。",
+      "brewTip": "85°C 沿杯壁低斟慢注，不盖杯盖防闷熟嫩芽。"
+    },
+    {
+      "id": "BR-29",
+      "rank": 29,
+      "cat": "green_white",
+      "title": "信阳毛尖",
+      "en": "Xinyang Maojian",
+      "origin": "中国·河南信阳",
+      "tempC": 85,
+      "ratio": "1:50 玻璃杯",
+      "timeSec": 50,
+      "caffeine": 3,
+      "notes": [
+        "浓郁栗香",
+        "鲜醇有劲",
+        "耐泡回甘"
+      ],
+      "pitch": "北方绿茶霸主，茶气比江南绿茶更足更鲜浓，饭后解腻一绝。",
+      "brewTip": "前两泡快出汤，茶味浓醇回甘生津极快。"
+    },
+    {
+      "id": "BR-30",
+      "rank": 30,
+      "cat": "green_white",
+      "title": "福鼎白毫银针",
+      "en": "Fuding Silver Needle White Tea",
+      "origin": "中国·福建福鼎",
+      "tempC": 90,
+      "ratio": "1:30 盖碗",
+      "timeSec": 40,
+      "caffeine": 2,
+      "notes": [
+        "清甜毫香",
+        "嫩芦苇鲜",
+        "极致柔和"
+      ],
+      "pitch": "白茶界皇冠！只采肥壮单芽不炒不揉日光萎凋，入口温润清甜如晨露蜜水。",
+      "brewTip": "90°C 环壁注水不直冲芽心，冷泡 6 小时更是夏日神仙冰饮！"
+    },
+    {
+      "id": "BR-31",
+      "rank": 31,
+      "cat": "green_white",
+      "title": "老白茶 寿眉茶饼（五年陈）",
+      "en": "Aged Shoumei White Tea Cake",
+      "origin": "中国·福建福鼎",
+      "tempC": 100,
+      "ratio": "1:35 煮/泡",
+      "timeSec": 30,
+      "caffeine": 1,
+      "notes": [
+        "枣香药香",
+        "温润顺滑",
+        "越陈越甜"
+      ],
+      "pitch": "“一年茶、三年药、七年宝”，陈化五年以上的老寿眉咖啡因温和，冬日拿玻璃壶慢煮满屋红枣甜香！",
+      "brewTip": "先用沸水泡 4–5 泡，最后把叶底放煮茶壶小火慢煮 5 分钟释放浓郁枣香。"
+    },
+    {
+      "id": "BR-32",
+      "rank": 32,
+      "cat": "green_white",
+      "title": "政和白牡丹",
+      "en": "Zhenghe White Peony",
+      "origin": "中国·福建政和",
+      "tempC": 92,
+      "ratio": "1:30 盖碗",
+      "timeSec": 35,
+      "caffeine": 2,
+      "notes": [
+        "花香毫韵",
+        "甜醇饱满",
+        "性价比王"
+      ],
+      "pitch": "一芽二叶兼具银针的鲜毫与寿眉的醇甜，日常口粮白茶性价比天花板。",
+      "brewTip": "可热泡亦可 5g 投进 500ml 矿泉水瓶冰箱冷泡一夜。"
+    },
+    {
+      "id": "BR-33",
+      "rank": 33,
+      "cat": "green_white",
+      "title": "太平猴魁",
+      "en": "Taiping Houkui",
+      "origin": "中国·安徽黄山",
+      "tempC": 85,
+      "ratio": "1:60 高玻璃杯",
+      "timeSec": 60,
+      "caffeine": 2,
+      "notes": [
+        "兰花幽香",
+        "魁伟扁平",
+        "鲜爽甘甜"
+      ],
+      "pitch": "叶片长达五六厘米“两叶抱一芽”，在细长玻璃杯里竖立舒展宛如水墨竹林。",
+      "brewTip": "用细高玻璃杯 85°C 冲泡，观赏性与兰香双绝。"
+    },
+    {
+      "id": "BR-34",
+      "rank": 34,
+      "cat": "green_white",
+      "title": "恩施玉露（中国蒸青绿茶）",
+      "en": "Enshi Yulu Steamed Green Tea",
+      "origin": "中国·湖北恩施",
+      "tempC": 80,
+      "ratio": "1:50 玻璃杯",
+      "timeSec": 45,
+      "caffeine": 2,
+      "notes": [
+        "海苔鲜甜",
+        "碧绿汤色",
+        "唐代蒸青遗风"
+      ],
+      "pitch": "中国罕见保留唐代“蒸汽杀青”工艺的名茶，茶汤翠绿如翡翠，自带迷人鲜甜海苔豆香。",
+      "brewTip": "80°C 低温冲泡最能锁住鲜绿汤色与高鲜味。"
+    },
+    {
+      "id": "BR-35",
+      "rank": 35,
+      "cat": "green_white",
+      "title": "蒙顶甘露",
+      "en": "Mengding Ganlu",
+      "origin": "中国·四川雅安",
+      "tempC": 82,
+      "ratio": "1:50 盖碗",
+      "timeSec": 45,
+      "caffeine": 2,
+      "notes": [
+        "嫩香甜润",
+        "细腻顺滑",
+        "千年贡茶"
+      ],
+      "pitch": "“扬子江心水，蒙山顶上茶”，四川云雾名山出产的极致温柔甘醇绿茶。",
+      "brewTip": "前两泡 20 秒出汤，甘露之名名不虚传。"
+    },
+    {
+      "id": "BR-36",
+      "rank": 36,
+      "cat": "green_white",
+      "title": "日本 静冈玉露（Gyokuro）",
+      "en": "Japanese Gyokuro",
+      "origin": "日本·静冈/宇治",
+      "tempC": 55,
+      "ratio": "1:15 急须壶",
+      "timeSec": 90,
+      "caffeine": 3,
+      "notes": [
+        "极致鲜味 Umami",
+        "海苔高汤感",
+        "低温慢萃"
+      ],
+      "pitch": "采摘前遮阴 20 天逼出爆棚茶氨酸！必须用 50–60°C 极低温冲泡，第一口鲜得像喝日式顶级昆布高汤！",
+      "brewTip": "切忌高温！把开水在公道杯倒两遍晾到温热不烫手再泡 90 秒，体验颠覆认知的鲜味炸弹。"
+    },
+    {
+      "id": "BR-37",
+      "rank": 37,
+      "cat": "oolong_black",
+      "title": "武夷岩茶 大红袍 / 肉桂",
+      "en": "Wuyi Rock Tea (Rougui)",
+      "origin": "中国·福建武夷山",
+      "tempC": 100,
+      "ratio": "1:18 盖碗",
+      "timeSec": 15,
+      "caffeine": 3,
+      "notes": [
+        "霸气桂皮辛香",
+        "岩骨花香",
+        "焦糖炭焙"
+      ],
+      "pitch": "“香不过肉桂，醇不过水仙”！100°C 沸水高冲瞬间爆出霸道桂皮蜜桃香与矿物质岩韵。",
+      "brewTip": "必须 100°C 滚水快进快出！前五泡 5–10 秒出汤，耐泡十余道依然带甜。"
+    },
+    {
+      "id": "BR-38",
+      "rank": 38,
+      "cat": "oolong_black",
+      "title": "凤凰单丛 鸭屎香（银花香）",
+      "en": "Phoenix Dancong Ya Shi Xiang",
+      "origin": "中国·广东潮州",
+      "tempC": 100,
+      "ratio": "1:18 潮汕工夫",
+      "timeSec": 10,
+      "caffeine": 4,
+      "notes": [
+        "金银花蜜香",
+        "杏仁奶韵",
+        "茶中香水"
+      ],
+      "pitch": "名字最接地气、香气却最仙气逼人的乌龙网红之王！开盖瞬间整间屋子弥漫金银花与杏仁甜香。",
+      "brewTip": "潮汕工夫茶法：滚水快出汤（切忌闷泡否则极苦），做柠檬茶底或冷泡同样无敌！"
+    },
+    {
+      "id": "BR-39",
+      "rank": 39,
+      "cat": "oolong_black",
+      "title": "安溪清香型铁观音",
+      "en": "Anxi Tieguanyin",
+      "origin": "中国·福建安溪",
+      "tempC": 98,
+      "ratio": "1:20 盖碗",
+      "timeSec": 20,
+      "caffeine": 3,
+      "notes": [
+        "高扬兰花香",
+        "音韵甘醇",
+        "观音韵"
+      ],
+      "pitch": "七泡有余香的清雅幽兰芬芳，茶汤金黄透亮，喉韵清凉舒爽。",
+      "brewTip": "第一泡温润泡洗茶 5 秒倒掉，第二泡起 15–20 秒出汤。"
+    },
+    {
+      "id": "BR-40",
+      "rank": 40,
+      "cat": "oolong_black",
+      "title": "台湾 冻顶乌龙与高山阿里山茶",
+      "en": "Taiwan High Mountain Oolong",
+      "origin": "中国·台湾南投/阿里山",
+      "tempC": 95,
+      "ratio": "1:22 盖碗",
+      "timeSec": 30,
+      "caffeine": 2,
+      "notes": [
+        "奶油花香",
+        "高山冷韵",
+        "极甜不涩"
+      ],
+      "pitch": "海拔 1,400 米以上云雾高山孕育出如鲜奶兰花般的丝滑甜汤，几乎喝不到一点杂涩。",
+      "brewTip": "95°C 冲泡第一泡 30 秒舒展球形茶叶，冷热皆甘甜动人。"
+    },
+    {
+      "id": "BR-41",
+      "rank": 41,
+      "cat": "oolong_black",
+      "title": "台湾 东方美人茶（膨风茶）",
+      "en": "Oriental Beauty Oolong",
+      "origin": "中国·台湾新竹",
+      "tempC": 88,
+      "ratio": "1:25 盖碗",
+      "timeSec": 25,
+      "caffeine": 2,
+      "notes": [
+        "熟果蜜香",
+        "麝香葡萄",
+        "小绿叶蝉叮咬"
+      ],
+      "pitch": "全靠小绿叶蝉在茶园自然叮咬激发出令人陶醉的天然熟蜜与白桃果香，绝不打农药的生态奇迹。",
+      "brewTip": "水温降至 85–88°C 避免烫坏细嫩白毫芽头，甜润似蜂蜜水。"
+    },
+    {
+      "id": "BR-42",
+      "rank": 42,
+      "cat": "oolong_black",
+      "title": "正山小种（传统松烟/花果香）",
+      "en": "Lapsang Souchong Black Tea",
+      "origin": "中国·福建桐木关",
+      "tempC": 95,
+      "ratio": "1:25 盖碗",
+      "timeSec": 15,
+      "caffeine": 3,
+      "notes": [
+        "桂圆干甜",
+        "松烟蜜香",
+        "世界红茶鼻祖"
+      ],
+      "pitch": "四百年前远销欧洲开启英国下午茶文化的红茶老祖宗，桂圆汤甜醇暖胃。",
+      "brewTip": "传统松烟小种自带威士忌般烟熏桂圆韵，无烟金骏眉工艺则主打清甜花蜜。"
+    },
+    {
+      "id": "BR-43",
+      "rank": 43,
+      "cat": "oolong_black",
+      "title": "祁门红茶（祁红香螺）",
+      "en": "Keemun Black Tea",
+      "origin": "中国·安徽祁门",
+      "tempC": 92,
+      "ratio": "1:25 盖碗",
+      "timeSec": 15,
+      "caffeine": 3,
+      "notes": [
+        "玫瑰果香",
+        "祁门香",
+        "世界三大高香"
+      ],
+      "pitch": "与大吉岭、锡兰并称世界三大高香红茶，似花似果似蜜的“祁门香”优雅迷人。",
+      "brewTip": "90–92°C 冲泡不涩口，加鲜奶做港式丝袜或英式奶茶底更是顶级！"
+    },
+    {
+      "id": "BR-44",
+      "rank": 44,
+      "cat": "oolong_black",
+      "title": "云南 滇红金针 / 古树晒红",
+      "en": "Yunnan Dianhong Golden Bud",
+      "origin": "中国·云南凤庆",
+      "tempC": 92,
+      "ratio": "1:25 盖碗",
+      "timeSec": 15,
+      "caffeine": 3,
+      "notes": [
+        "烤红薯蜜香",
+        "金毫浓醇",
+        "暖胃甜汤"
+      ],
+      "pitch": "满身金黄绒毛的大叶种红茶，茶汤金红油亮，入口是极其治愈的焦糖烤蜜薯甜香！",
+      "brewTip": "秋冬季节办公室暖胃口粮天花板，极耐泡且性价比超高。"
+    },
+    {
+      "id": "BR-45",
+      "rank": 45,
+      "cat": "oolong_black",
+      "title": "印度 大吉岭春摘（First Flush）",
+      "en": "Darjeeling First Flush",
+      "origin": "印度·喜马拉雅南麓",
+      "tempC": 90,
+      "ratio": "1:30 瓷壶",
+      "timeSec": 120,
+      "caffeine": 3,
+      "notes": [
+        "白葡萄麝香",
+        "青草花香",
+        "红茶香槟"
+      ],
+      "pitch": "被誉为“红茶中的香槟”，春摘叶片偏绿、茶汤金黄清透，带着独一无二的麝香葡萄果香。",
+      "brewTip": "适合纯饮不加奶，90°C 闷泡 2 分钟配司康或曲奇极度惬意。"
+    },
+    {
+      "id": "BR-46",
+      "rank": 46,
+      "cat": "oolong_black",
+      "title": "斯里兰卡 锡兰乌瓦红茶（Uva）",
+      "en": "Ceylon Uva Black Tea",
+      "origin": "斯里兰卡中央高地",
+      "tempC": 95,
+      "ratio": "1:30 瓷壶",
+      "timeSec": 150,
+      "caffeine": 3,
+      "notes": [
+        "薄荷铃兰香",
+        "收敛劲爽",
+        "顶级奶茶底"
+      ],
+      "pitch": "带着一丝奇妙薄荷清凉感的红茶贵族，茶体挺拔饱满，是冰柠檬茶与丝袜奶茶的黄金底座。",
+      "brewTip": "做冻柠茶时加新鲜香水柠檬捣出精油，爽度秒杀茶餐厅。"
+    },
+    {
+      "id": "BR-47",
+      "rank": 47,
+      "cat": "oolong_black",
+      "title": "英国 伯爵红茶（Earl Grey）",
+      "en": "Earl Grey Bergamot Tea",
+      "origin": "英国拼配经典",
+      "tempC": 95,
+      "ratio": "1:35 茶壶",
+      "timeSec": 150,
+      "caffeine": 3,
+      "notes": [
+        "佛手柑柑橘",
+        "优雅花香",
+        "伦敦雾拿铁"
+      ],
+      "pitch": "经典红茶薰入天然意大利佛手柑精油，做成「伦敦雾（伯爵热鲜奶＋香草）」幸福感爆棚！",
+      "brewTip": "用 95°C 热水泡浓伯爵茶，冲入打发好的热牛奶即成咖啡馆同款伦敦雾。"
+    },
+    {
+      "id": "BR-48",
+      "rank": 48,
+      "cat": "oolong_black",
+      "title": "印度 香料马萨拉奶茶（Masala Chai）",
+      "en": "Indian Masala Chai",
+      "origin": "印度",
+      "tempC": 100,
+      "ratio": "阿萨姆+香料+全脂奶",
+      "timeSec": 300,
+      "caffeine": 3,
+      "notes": [
+        "小豆蔻肉桂",
+        "鲜姜暖身",
+        "浓郁甜奶"
+      ],
+      "pitch": "阿萨姆碎红茶与碾碎绿豆蔻、肉桂、丁香、鲜姜在锅里加全脂牛奶与红糖一起咕嘟慢煮，冬日续命神饮！",
+      "brewTip": "一定要现碾绿豆蔻壳＋鲜姜片冷水同煮，香气比速溶粉强一百倍。"
+    },
+    {
+      "id": "BR-49",
+      "rank": 49,
+      "cat": "aged_matcha",
+      "title": "云南 冰岛/班章 古树普洱生茶",
+      "en": "Yunnan Ancient Tree Raw Pu-erh",
+      "origin": "中国·云南临沧/西双版纳",
+      "tempC": 100,
+      "ratio": "1:18 紫砂/盖碗",
+      "timeSec": 12,
+      "caffeine": 4,
+      "notes": [
+        "冰糖甜韵",
+        "凛冽山野气",
+        "生津回甘"
+      ],
+      "pitch": "老茶客的终极浪漫！冰岛胜在清冽冰糖甜与喉底凉感，班章胜在霸气茶气与极速回甘。",
+      "brewTip": "100°C 沸水高冲定点注水，前几泡秒出汤体验满口生津。"
+    },
+    {
+      "id": "BR-50",
+      "rank": 50,
+      "cat": "aged_matcha",
+      "title": "勐海 发酵普洱熟茶（陈年老茶头）",
+      "en": "Menghai Ripe Pu-erh (Lao Cha Tou)",
+      "origin": "中国·云南西双版纳",
+      "tempC": 100,
+      "ratio": "1:20 紫砂/煮壶",
+      "timeSec": 15,
+      "caffeine": 2,
+      "notes": [
+        "糯米陈香",
+        "汤如米汤滑",
+        "温和暖胃"
+      ],
+      "pitch": "渥堆发酵自然结块的“老茶头”，温和不刺激空腹胃，茶汤红浓剔透如丝滑糯米甜汤！",
+      "brewTip": "油腻火锅或深夜聚餐后来一壶老茶头，瞬间刮油解腻又护胃。"
+    },
+    {
+      "id": "BR-51",
+      "rank": 51,
+      "cat": "aged_matcha",
+      "title": "新会 小青柑熟普",
+      "en": "Xinhui Green Tangerine Pu-erh",
+      "origin": "中国·广东新会×云南",
+      "tempC": 100,
+      "ratio": "1颗/壶",
+      "timeSec": 20,
+      "caffeine": 2,
+      "notes": [
+        "清冽柑皮香",
+        "醇甜熟普",
+        "一颗泡一天"
+      ],
+      "pitch": "将七八月采摘的新会青柑挖果肉填入云南宫廷熟普生晒而成，清新柑橘精油与甜醇熟普天作之合。",
+      "brewTip": "在柑身戳几个透气小孔，100°C 沸水从顶部注入，一颗从早泡到晚依旧鲜甜。"
+    },
+    {
+      "id": "BR-52",
+      "rank": 52,
+      "cat": "aged_matcha",
+      "title": "广西 梧州六堡茶（槟榔香）",
+      "en": "Guangxi Liubao Dark Tea",
+      "origin": "中国·广西梧州",
+      "tempC": 100,
+      "ratio": "1:20 陶壶/焖杯",
+      "timeSec": 20,
+      "caffeine": 2,
+      "notes": [
+        "木质陈香",
+        "红浓陈醇",
+        "祛湿暖腹"
+      ],
+      "pitch": "曾随下南洋矿工漂洋过海的“侨销黑茶传奇”，焖泡在保温杯里越焖越甜越顺滑。",
+      "brewTip": "极度适合焖茶杯懒人法：放 5g 六堡茶沸水焖 20 分钟，带去上班喝一整天。"
+    },
+    {
+      "id": "BR-53",
+      "rank": 53,
+      "cat": "aged_matcha",
+      "title": "湖南 安化茯砖黑茶（金花菌）",
+      "en": "Anhua Fu Brick Tea (Golden Flowers)",
+      "origin": "中国·湖南安化",
+      "tempC": 100,
+      "ratio": "1:25 煮/泡",
+      "timeSec": 25,
+      "caffeine": 2,
+      "notes": [
+        "浓郁菌花香",
+        "醇厚消食",
+        "西北生命之茶"
+      ],
+      "pitch": "掰开茶砖可见密布如金色繁星的有益益生菌“冠突散囊菌（金花）”，香气独特且极度消食解腻。",
+      "brewTip": "牛羊肉大餐后煮一壶金花茯砖，舒畅无比。"
+    },
+    {
+      "id": "BR-54",
+      "rank": 54,
+      "cat": "aged_matcha",
+      "title": "日本 宇治手打薄茶（仪式级抹茶）",
+      "en": "Uji Ceremonial Matcha (Usucha)",
+      "origin": "日本·京都宇治",
+      "tempC": 78,
+      "ratio": "2g粉 : 70ml水",
+      "timeSec": 30,
+      "caffeine": 4,
+      "notes": [
+        "海苔鲜甜",
+        "绵密翡翠沫",
+        "L-茶氨酸专注"
+      ],
+      "pitch": "石磨慢磨的顶级遮阴碾茶，因富含 L-茶氨酸，能带来长达 4 小时平稳无心慌的“禅意清醒”！",
+      "brewTip": "抹茶粉先过筛防结块，78°C 温水用竹茶筅快速写“W”字形击打出细腻翡翠微泡。"
+    },
+    {
+      "id": "BR-55",
+      "rank": 55,
+      "cat": "aged_matcha",
+      "title": "日本 宇治焙茶（Hojicha）",
+      "en": "Japanese Roasted Hojicha",
+      "origin": "日本·京都",
+      "tempC": 95,
+      "ratio": "1:30 急须壶",
+      "timeSec": 30,
+      "caffeine": 1,
+      "notes": [
+        "炭焙焦糖坚果",
+        "极低咖啡因",
+        "晚间可饮"
+      ],
+      "pitch": "把绿茶或茶梗高温炭焙成温暖红褐色，咖啡因大幅挥发，散发宛如烤栗子与焦糖般的治愈香气！",
+      "brewTip": "晚上怕失眠又想喝热茶时的最佳替代品，做焙茶拿铁比抹茶拿铁更香醇。"
+    },
+    {
+      "id": "BR-56",
+      "rank": 56,
+      "cat": "aged_matcha",
+      "title": "日本 宇治玄米茶（Genmaicha）",
+      "en": "Japanese Genmaicha",
+      "origin": "日本",
+      "tempC": 88,
+      "ratio": "1:35 茶壶",
+      "timeSec": 40,
+      "caffeine": 1,
+      "notes": [
+        "爆米花烤米香",
+        "清新绿茶",
+        "低咖啡因解腻"
+      ],
+      "pitch": "炒香的糙米粒混入清爽绿茶，沸水冲下瞬间弥漫刚出锅爆米花般的温暖米香，日料店标配。",
+      "brewTip": "85–90°C 快速冲泡 40 秒即可，低咖啡因且老少皆宜。"
+    },
+    {
+      "id": "BR-57",
+      "rank": 57,
+      "cat": "aged_matcha",
+      "title": "南非 博士茶（Rooibos 红灌木茶）",
+      "en": "South African Rooibos",
+      "origin": "南非塞德伯格山脉",
+      "tempC": 100,
+      "ratio": "1:40 茶壶",
+      "timeSec": 240,
+      "caffeine": 0,
+      "notes": [
+        "天然零咖啡因",
+        "焦糖香草蜜香",
+        "睡前可喝"
+      ],
+      "pitch": "严格说不是茶树而是南非针叶灌木，100% 天然零咖啡因、零单宁涩味，睡前也能大口畅饮！",
+      "brewTip": "可煮 4 分钟加一点蜂蜜与燕麦奶，暖甜丝滑助眠感满满。"
+    },
+    {
+      "id": "BR-58",
+      "rank": 58,
+      "cat": "aged_matcha",
+      "title": "南美 传统马黛茶（Yerba Mate）",
+      "en": "Argentine Yerba Mate",
+      "origin": "阿根廷/乌拉圭",
+      "tempC": 75,
+      "ratio": "葫芦杯+金属吸管",
+      "timeSec": 45,
+      "caffeine": 5,
+      "notes": [
+        "草本烟熏微苦",
+        "持久强提神",
+        "梅西同款"
+      ],
+      "pitch": "南美球星人手一只的国民提神圣水！兼具咖啡的强劲清醒感与绿茶的草本回甘。",
+      "brewTip": "切忌用 100°C 沸水烫死茶叶！70–75°C 温水倒入倾斜堆放的茶叶空隙用带滤网吸管（Bombilla）啜饮。"
+    },
+    {
+      "id": "BR-59",
+      "rank": 59,
+      "cat": "aged_matcha",
+      "title": "摩洛哥 枪炮绿茶配鲜薄荷",
+      "en": "Moroccan Mint Tea (Atay)",
+      "origin": "摩洛哥马拉喀什",
+      "tempC": 95,
+      "ratio": "珠茶+鲜薄荷+糖",
+      "timeSec": 120,
+      "caffeine": 2,
+      "notes": [
+        "清凉鲜薄荷",
+        "高冲泡沫",
+        "北非待客礼"
+      ],
+      "pitch": "中国浙江平水珠茶漂洋过海遇上大把新鲜留兰香薄荷叶与白糖，银壶拉高半米高冲出晶莹泡沫！",
+      "brewTip": "夏日冰镇后饮用清爽度直接爆表，完美解救中东/烧烤重油大餐。"
+    },
+    {
+      "id": "BR-60",
+      "rank": 60,
+      "cat": "aged_matcha",
+      "title": "广西 瑶族油茶 / 藏式酥油茶",
+      "en": "Guangxi Oil Tea / Tibetan Butter Tea",
+      "origin": "中国·桂林/西藏高原",
+      "tempC": 100,
+      "ratio": "捶打姜蒜茶汤",
+      "timeSec": 180,
+      "caffeine": 2,
+      "notes": [
+        "咸香浓郁",
+        "驱寒高能",
+        "茶食合一"
+      ],
+      "pitch": "彻底打破“茶只能清甜”的刻板印象！老茶叶配生姜蒜瓣木槌捶打炒香煮沸，撒脆米花葱花，一碗下肚浑身冒汗！",
+      "brewTip": "初尝先适应咸香姜辣风味，配脆米花和炒花生越喝越上头。"
+    }
+  ]
+}

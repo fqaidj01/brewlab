@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>世界精品咖啡与东方名茶风味图鉴 · BREW LAB（60款风味与手冲计算器）</title>
+  <meta name="description" content="精选60款世界精品单品咖啡、意式特调、中国六大名茶与日本抹茶冲泡指南，内置手冲粉水比/水温计算器、咖啡因提神分级与本地风味收藏夹。">
+  <style>
+    :root{color-scheme:light;--bg:#f6f2ea;--paper:#fffdf9;--ink:#2b1d14;--muted:#6d5b4f;--copper:#c26d3a;--sage:#3f6b4b;--line:rgba(43,29,20,.14);--r:14px;}
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.65;}
+    a{color:inherit;} button,input,select{font:inherit;color:inherit;}
+    .wrap{width:min(1260px,calc(100% - 32px));margin-inline:auto;}
+    header{position:sticky;top:0;z-index:30;background:rgba(246,242,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+    .nav{display:flex;justify-content:space-between;align-items:center;min-height:60px;gap:12px;flex-wrap:wrap;padding:8px 0;}
+    .brand{font-family:Georgia,"Noto Serif SC",serif;font-weight:800;font-size:1.15rem;text-decoration:none;display:flex;align-items:center;gap:8px;}
+    .nav-links{display:flex;gap:10px;flex-wrap:wrap;font-size:.86rem;}
+    .nav-links a{text-decoration:none;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--paper);}
+    .nav-links a:hover{border-color:var(--copper);color:var(--copper);}
+    .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);min-height:420px;display:flex;align-items:center;}
+    .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;z-index:0;}
+    .hero-body{position:relative;z-index:2;max-width:620px;padding:48px 0;}
+    .kicker{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.08em;color:var(--sage);background:rgba(63,107,75,.12);padding:4px 11px;border-radius:999px;margin-bottom:12px;}
+    h1{font-family:Georgia,"Noto Serif SC",serif;font-size:clamp(1.9rem,4vw,3rem);line-height:1.18;margin-bottom:14px;}
+    h1 span{color:var(--copper);}
+    .hero p{color:var(--muted);margin-bottom:20px;font-size:1rem;}
+    .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:480px;}
+    .st{background:rgba(255,253,249,.9);border:1px solid var(--line);border-radius:11px;padding:10px 12px;}
+    .st b{display:block;font-size:1.25rem;color:var(--copper);}
+    .st small{font-size:.75rem;color:var(--muted);}
+
+    /* Brew Ratio Calculator */
+    .calc-sec{padding:28px 0 8px;}
+    .calc-box{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 10px 28px rgba(43,29,20,.06);}
+    .calc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px;}
+    .field label{display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:5px;}
+    .field input,.field select{width:100%;padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:var(--bg);}
+    .calc-out{margin-top:14px;padding:13px 16px;border-radius:10px;background:rgba(63,107,75,.09);border:1px solid rgba(63,107,75,.28);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:.92rem;}
+    .calc-out strong{color:var(--sage);font-size:1.05rem;}
+
+    .filter-bar{margin:22px 0 16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px;}
+    .filter-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin-bottom:12px;}
+    .filter-top input,.filter-top select{width:100%;padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);}
+    .pills{display:flex;flex-wrap:wrap;gap:8px;}
+    .pill{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:.83rem;cursor:pointer;}
+    .pill.active,.pill:hover{background:var(--ink);color:#fff;border-color:var(--ink);}
+    .pill em{font-style:normal;opacity:.7;margin-left:3px;}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;padding-bottom:36px;}
+    .card{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;transition:.16s;}
+    .card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(43,29,20,.08);}
+    .card.is-hidden{display:none;}
+    .card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:.74rem;}
+    .cat-badge{background:rgba(43,29,20,.07);padding:2px 8px;border-radius:999px;font-weight:700;color:var(--accent);}
+    .meta-num{color:var(--muted);font-family:ui-monospace,monospace;}
+    .card h3{font-family:Georgia,"Noto Serif SC",serif;font-size:1.1rem;margin-bottom:2px;}
+    .en{font-size:.77rem;color:var(--muted);margin-bottom:8px;}
+    .pitch{font-size:.88rem;margin-bottom:10px;flex:1;}
+    .notes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+    .notes span{font-size:.74rem;padding:2px 8px;border-radius:6px;background:rgba(194,109,58,.11);color:#8a431b;}
+    .tip-box{font-size:.8rem;color:var(--muted);background:var(--bg);padding:8px 10px;border-radius:8px;margin-bottom:10px;}
+    .card-foot{display:flex;justify-content:space-between;align-items:center;padding-top:9px;border-top:1px solid var(--line);font-size:.78rem;}
+    .save-btn{padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;cursor:pointer;}
+    .save-btn.saved{background:var(--copper);color:#fff;border-color:var(--copper);font-weight:700;}
+
+    /* search-hidden-content compliant disclosure */
+    .extra-wrap{margin:10px 0 34px;}
+    .extra-inner{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-top:10px;}
+    .extra-inner a{color:var(--sage);font-weight:700;}
+
+    .sec{padding:32px 0;border-top:1px solid var(--line);}
+    .sec h2{font-family:Georgia,"Noto Serif SC",serif;font-size:1.45rem;margin-bottom:14px;}
+    .portals{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;}
+    .portal{display:block;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;}
+    .portal:hover{border-color:var(--copper);}
+    .p-cat{font-size:.72rem;color:var(--sage);font-weight:700;}
+    .portal h4{margin:4px 0;font-size:.98rem;}
+    .portal p{font-size:.82rem;color:var(--muted);}
+    footer{border-top:1px solid var(--line);padding:24px 0 38px;font-size:.82rem;color:var(--muted);}
+    footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+    footer a{color:var(--copper);text-decoration:none;}
+    @media(max-width:860px){.calc-grid,.filter-top{grid-template-columns:1fr 1fr;}}
+    @media(max-width:560px){.calc-grid,.filter-top{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">☕ BREW LAB · 世界精品咖啡与东方名茶图鉴</a>
+      <div class="nav-links">
+        <a href="#calc">手冲计算器</a>
+        <a href="#catalog">60款风味库</a>
+        <a href="#portals">权威杯测站</a>
+        <a href="./data/brew-lab.json" target="_blank" rel="noopener noreferrer">JSON 数据</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <img class="hero-bg" src="./assets/hero-brew.svg" alt="手冲铜壶与宇治抹茶茶碗极简矢量插画" width="1280" height="720">
+      <div class="wrap hero-body">
+        <span class="kicker">SPECIALTY COFFEE × ORIENTAL TEA · 60 CURATED PROFILES</span>
+        <h1>一杯喝懂世界的 <span>60 款精品咖啡与东方名茶</span></h1>
+        <p>从埃塞俄比亚耶加雪菲、巴拿马瑰夏、意式澳白，到明前西湖龙井、武夷肉桂、老白茶与宇治手打抹茶——自带冲煮水温、粉水比与实时手冲计算器，让你在家轻松泡出馆级风味。</p>
+        <div class="hero-stats">
+          <div class="st"><b>60 款</b><small>真实产地与饮品</small></div>
+          <div class="st"><b>5 大类</b><small>手冲/意式/六大茶</small></div>
+          <div class="st"><b id="savedCount">0 款</b><small>我的风味收藏夹</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="calc-sec wrap" id="calc">
+      <div class="calc-box">
+        <h2 style="font-family:Georgia,serif;font-size:1.25rem;">⚖️ 实时手冲咖啡 / 功夫茶 粉水比与水温计算器</h2>
+        <div class="calc-grid">
+          <div class="field">
+            <label for="brewMode">冲泡方式</label>
+            <select id="brewMode">
+              <option value="v60">V60 精品热手冲 (1:15.5)</option>
+              <option value="ice">日式急冷冰手冲 (1:15 含冰40%)</option>
+              <option value="cold">冰箱冷萃咖啡 (1:12 慢泡12h)</option>
+              <option value="gongfu">中式盖碗功夫茶 (1:20)</option>
+              <option value="matcha">宇治薄茶抹茶 (1:35)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="doseInput">投粉 / 投茶克重 (g)</label>
+            <input id="doseInput" type="number" min="2" max="100" value="15">
+          </div>
+          <div class="field">
+            <label for="roastSel">烘焙度 / 茶类嫩度</label>
+            <select id="roastSel">
+              <option value="light">浅烘花果豆 / 绿茶白茶</option>
+              <option value="med">中烘平衡豆 / 乌龙红茶</option>
+              <option value="dark">深烘醇厚豆 / 岩茶老普</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cupsOut">预计出品杯数</label>
+            <input id="cupsOut" type="text" readonly value="约 1–2 杯">
+          </div>
+        </div>
+        <div class="calc-out" id="calcOut" role="status"></div>
+      </div>
+    </section>
+
+    <section class="wrap" id="catalog">
+      <div class="filter-bar">
+        <div class="filter-top">
+          <input id="qInput" type="search" placeholder="🔍 搜产地、风味（如 瑰夏 / 龙井 / 鸭屎香 / 茉莉 / 零咖啡因）..." aria-label="搜索饮品">
+          <select id="cafFilter" aria-label="按咖啡因强度筛选">
+            <option value="all">全部咖啡因强度</option>
+            <option value="low">🌙 晚间友好（低/零咖啡因 ≤ 2）</option>
+            <option value="high">⚡ 强效提神（高咖啡因 ≥ 4）</option>
+          </select>
+          <select id="favFilter" aria-label="筛选收藏">
+            <option value="all">显示全部（当前 <span id="visNum">60</span> 款）</option>
+            <option value="saved">仅看我收藏的风味</option>
+          </select>
+        </div>
+        <div class="pills" id="catPills">
+          <button type="button" class="pill active" data-cat="all">全部风味 <em>60</em></button>
+          <button type="button" class="pill" data-cat="single_origin" style="--c:#c26d3a">精品手冲单品豆 <em>12</em></button><button type="button" class="pill" data-cat="espresso_bar" style="--c:#7c2d12">意式浓缩与特调 <em>12</em></button><button type="button" class="pill" data-cat="green_white" style="--c:#3f6b4b">中国绿茶与白茶 <em>12</em></button><button type="button" class="pill" data-cat="oolong_black" style="--c:#b45309">乌龙岩茶与红茶 <em>12</em></button><button type="button" class="pill" data-cat="aged_matcha" style="--c:#15803d">普洱陈茶与日本抹茶 <em>12</em></button>
+        </div>
+      </div>
+
+      <div class="grid" id="brewGrid"><article class="card" data-id="BR-01" data-cat="single_origin" data-caf="3" style="--accent:#c26d3a">
+      <div class="card-top"><span class="cat-badge">精品手冲单品豆</span><span class="meta-num">92°C · 1:16 · 135秒</span></div>
+      <h3>埃塞俄比亚 耶加雪菲（水洗）</h3>
+      <p class="en">Ethiopia Yirgacheffe Washed · 埃塞俄比亚·盖德奥</p>
+      <p class="pitch">精品手冲入坑第一杯！入口宛如盛夏冰镇柠檬茉莉花茶般清爽明亮。</p>
+      <div class="notes"><span>白桃</span><span>茉莉花</span><span>柠檬茶</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>中浅烘配 V60 滤杯，三段式注水总时长控制在 2分15秒，避免过度萃取苦涩。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-01" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-02" data-cat="single_origin" data-caf="3" style="--accent:#c26d3a">
+      <div class="card-top"><span class="cat-badge">精品手冲单品豆</span><span class="meta-num">93°C · 1:16 · 140秒</span></div>
+      <h3>巴拿马 翡翠庄园 瑰夏（绿标）</h3>
+      <p class="en">Panama Hacienda La Esmeralda Geisha · 巴拿马·波奎特</p>
+      <p class="pitch">世界咖啡拍卖王座常客，干香如香水般爆炸的佛手柑与清甜白花香。</p>
+      <div class="notes"><span>佛手柑</span><span>橙花</span><span>蜂蜜乌龙</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>水温 92–93°C 轻柔小水流画圈，放凉至 55°C 时甜感与茶韵达到巅峰。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-02" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-03" data-cat="single_origin" data-caf="3" style="--accent:#c26d3a">
+      <div class="card-top"><span class="cat-badge">精品手冲单品豆</span><span class="meta-num">92°C · 1:15 · 145秒</span></div>
+      <h3>肯尼亚 AA 涅里（水洗）</h3>
+      <p class="en">Kenya AA Nyeri · 肯尼亚中部高地</p>
+      <p class="pitch">标志性的多汁莓果酸质与饱满糖浆质感，做成冰手冲简直像现榨黑加仑果汁。</p>
+      <div class="notes"><span>黑醋栗</span><span>圣女果</span><span>西柚</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>推荐日式急冷冰手冲：下壶放 100g 冰块，15g 粉用 135g 热水萃取。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-03" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-04" data-cat="single_origin" data-caf="3" style="--accent:#c26d3a">
+      <div class="card-top"><span class="cat-badge">精品手冲单品豆</span><span class="meta-num">91°C · 1:15 · 135秒</span></div>
+      <h3>哥伦比亚 粉红波旁</h3>
+      <p class="en">Colombia Pink Bourbon · 哥伦比亚·慧兰</p>
+      <p class="pitch">红黄波旁自然杂交的珍稀品种，酸甜平衡度极高，冷热皆宜不挑手法。</p>
+      <div class="notes"><span>粉红葡萄柚</span><span>焦糖</span><span>玫瑰</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>适合蛋糕滤杯（Kalita Wave）提升醇厚度与焦糖尾韵。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-04" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-05" data-cat="single_origin" data-caf="3" style="--accent:#c26d3a">
+      <div class="card-top"><span class="cat-badge">精品手冲单品豆</span><span class="meta-num">90°C · 1:15 · 140秒</span></div>
+      <h3>危地马拉 安提瓜 火山庄园</h3>
+      <p class="en">Guatemala Antigua · 危地马拉火山谷</p>
+      <p class="pitch">中烘爱好者的心头好！火山灰土壤赋予极佳的坚果可可甜感与丝滑醇厚。</p>
+      <div class="notes"><span>黑巧克力</span><span>烤榛果</span><span>微烟熏</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>水温略降至 89–90°C，磨豆稍粗可突出奶油巧克力风味。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-05" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-06" data-cat="single_origin" data-caf="3" style="--accent:#c26d3a">
+      <div class="card-top"><span class="cat-badge">精品手冲单品豆</span><span class="meta-num">90°C · 1:15 · 135秒</span></div>
+      <h3>哥斯达黎加 塔拉珠 黑蜜处理</h3>
+      <p class="en">Costa Rica Tarrazú Black Honey · 哥斯达黎加</p>
+      <p class="pitch">保留大部分果胶慢晒的蜜处理法，甜感高到像加了半勺蜂蜜般圆润顺口。</p>
+      <div class="notes"><span>熟芒果</span><span>太妃糖</span><span>蜜饯</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>中烘度避免水温超过 91°C，尾段提早截流防杂味。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-06" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-07" data-cat="single_origin" data-caf="3" style="--accent:#c26d3a">
+      <div class="card-top"><span class="cat-badge">精品手冲单品豆</span><span class="meta-num">90°C · 1:15 · 135秒</span></div>
+      <h3>中国云南 保山/普洱 铁皮卡与卡蒂姆</h3>
+      <p class="en">Yunnan Specialty Washed/Natural · 中国·云南高黎贡山</p>
+      <p class="pitch">近年突飞猛进的国产精品之光！高海拔精致水洗与酒桶发酵带来惊艳梅果茶甜。</p>
+      <div class="notes"><span>红糖</span><span>红茶</span><span>梅子干</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>中烘手冲或做冰美式都很稳，高甜度零酸涩极度友好。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-07" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-08" data-cat="single_origin" data-caf="4" style="--accent:#c26d3a">
+      <div class="card-top"><span class="cat-badge">精品手冲单品豆</span><span class="meta-num">86°C · 1:14 · 150秒</span></div>
+      <h3>印尼 曼特宁 黄金鼎上</h3>
+      <p class="en">Sumatra Golden Mandheling · 印尼·苏门答腊</p>
+      <p class="pitch">标志性湿刨法造就的低酸厚重酒体，深烘控与清晨提神党的最爱。</p>
+      <div class="notes"><span>草本香料</span><span>奶油可可</span><span>雪松</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>法兰绒滤布＋85°C 低温慢冲，口感如黑巧克力丝绒般厚实。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-08" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-09" data-cat="single_origin" data-caf="3" style="--accent:#c26d3a">
+      <div class="card-top"><span class="cat-badge">精品手冲单品豆</span><span class="meta-num">89°C · 1:15 · 130秒</span></div>
+      <h3>巴西 喜拉多 日晒黄波旁</h3>
+      <p class="en">Brazil Cerrado Yellow Bourbon · 巴西米纳斯吉拉斯</p>
+      <p class="pitch">温和零攻击性的坚果甜香，无论是单品手冲还是拿铁拼配底豆都极百搭。</p>
+      <div class="notes"><span>烤花生</span><span>牛奶巧克力</span><span>低酸甜</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>新手闭眼入的日常口粮豆，加燕麦奶或冰牛奶都超香。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-09" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-10" data-cat="single_origin" data-caf="3" style="--accent:#c26d3a">
+      <div class="card-top"><span class="cat-badge">精品手冲单品豆</span><span class="meta-num">89°C · 1:15 · 135秒</span></div>
+      <h3>牙买加 蓝山一号</h3>
+      <p class="en">Jamaica Blue Mountain No.1 · 牙买加蓝山</p>
+      <p class="pitch">以酸、苦、甜、醇四维极致平衡闻名百年，干净度与回甘极其温润。</p>
+      <div class="notes"><span>均衡坚果</span><span>清雅花香</span><span>甘蔗甜</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>使用虹吸壶或锥形滤杯 88–90°C 萃取，细品其丝滑无杂味尾韵。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-10" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-11" data-cat="single_origin" data-caf="3" style="--accent:#c26d3a">
+      <div class="card-top"><span class="cat-badge">精品手冲单品豆</span><span class="meta-num">92°C · 1:16 · 135秒</span></div>
+      <h3>卢旺达 波旁（水洗）</h3>
+      <p class="en">Rwanda Bourbon · 卢旺达千丘之国</p>
+      <p class="pitch">类似红茶般的优雅顺滑口感，伴随温暖香料与甜橙果汁感。</p>
+      <div class="notes"><span>红茶</span><span>血橙</span><span>无花果</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>V60 三段注水，放温后水果甜感更明显。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-11" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-12" data-cat="single_origin" data-caf="3" style="--accent:#c26d3a">
+      <div class="card-top"><span class="cat-badge">精品手冲单品豆</span><span class="meta-num">90°C · 1:15 · 140秒</span></div>
+      <h3>也门 摩卡 马塔里（日晒）</h3>
+      <p class="en">Yemen Mocha Mattari · 也门高地</p>
+      <p class="pitch">人类最早的咖啡港口传奇！野性狂放的红酒果干与浓郁可可香气独一无二。</p>
+      <div class="notes"><span>红酒发酵</span><span>肉桂可可</span><span>果干</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>因豆粒大小不均，研磨后建议轻筛去极细粉再冲煮。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-12" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-13" data-cat="espresso_bar" data-caf="4" style="--accent:#7c2d12">
+      <div class="card-top"><span class="cat-badge">意式浓缩与特调</span><span class="meta-num">93°C · 1:2+微奶泡 · 28秒</span></div>
+      <h3>澳白（Flat White）</h3>
+      <p class="en">Flat White · 澳大利亚/新西兰</p>
+      <p class="pitch">比拿铁奶量少、奶泡更薄更绵密，每一口都能喝到浓郁油脂与焦糖牛奶完美融合。</p>
+      <div class="notes"><span>浓缩焦糖</span><span>丝绒薄奶泡</span><span>咖啡味浓</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>用 36g 双份 Ristretto 精粹浓缩配 110ml 60°C 丝滑微奶泡最佳。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-13" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-14" data-cat="espresso_bar" data-caf="4" style="--accent:#7c2d12">
+      <div class="card-top"><span class="cat-badge">意式浓缩与特调</span><span class="meta-num">93°C · 冰奶+热浓缩 · 26秒</span></div>
+      <h3>冰博克 Dirty（脏咖啡）</h3>
+      <p class="en">Iced Dirty Espresso · 日本/中国精品馆</p>
+      <p class="pitch">绝对不要搅拌！一大口喝下去同时感受滚烫浓缩油脂与冰凉厚重提纯牛奶在嘴里炸开。</p>
+      <div class="notes"><span>冰火分层</span><span>太妃糖奶香</span><span>大口直饮</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>玻璃杯提前冷冻，倒入 120ml 冰博克奶，萃取头直接贴近液面直落双份浓缩。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-14" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-15" data-cat="espresso_bar" data-caf="3" style="--accent:#7c2d12">
+      <div class="card-top"><span class="cat-badge">意式浓缩与特调</span><span class="meta-num">93°C · 1:1:1 黄金比 · 28秒</span></div>
+      <h3>经典卡布奇诺</h3>
+      <p class="en">Traditional Cappuccino · 意大利</p>
+      <p class="pitch">浓缩、热奶与丰盈微甜奶泡精确 1:1:1，绵厚奶泡挂唇是意式晨间仪式感。</p>
+      <div class="notes"><span>绵密厚奶泡</span><span>烤面包香</span><span>经典早餐</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>打发奶泡温度不超过 62°C 保留乳糖天然甜感，可轻撒少许可可粉。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-15" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-16" data-cat="espresso_bar" data-caf="4" style="--accent:#7c2d12">
+      <div class="card-top"><span class="cat-badge">意式浓缩与特调</span><span class="meta-num">93°C · 浓缩+冰水 · 27秒</span></div>
+      <h3>冰美式（Iced Americano）</h3>
+      <p class="en">Iced Americano · 全球职场续命</p>
+      <p class="pitch">当代打工人清晨开机第一按钮！选用果香拼配豆做冰美式完全不苦且带柑橘甜。</p>
+      <div class="notes"><span>清爽黑巧</span><span>极速提神</span><span>零糖低卡</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>先加满冰块与 150ml 冷水再淋浓缩，能保留完整金色 Crema 油脂。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-16" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-17" data-cat="espresso_bar" data-caf="5" style="--accent:#7c2d12">
+      <div class="card-top"><span class="cat-badge">意式浓缩与特调</span><span class="meta-num">4°C · 1:12 冷泡 · 12小时</span></div>
+      <h3>柑橘冷萃（Cold Brew）</h3>
+      <p class="en">Citrus Cold Brew · 美国/全球夏季</p>
+      <p class="pitch">冷水慢泡 12 小时几乎零苦涩与低刺激酸，但注意因为粉水比浓，咖啡因往往比美式更高！</p>
+      <div class="notes"><span>低酸顺滑</span><span>酒香可可</span><span>超高咖啡因</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>中粗研磨冰箱 4°C 浸泡 12 小时过滤，加一片新鲜甜橙或汤力水超绝。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-17" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-18" data-cat="espresso_bar" data-caf="3" style="--accent:#7c2d12">
+      <div class="card-top"><span class="cat-badge">意式浓缩与特调</span><span class="meta-num">93°C · 热浓缩+冰激凌 · 26秒</span></div>
+      <h3>维也纳阿芙佳朵（Affogato）</h3>
+      <p class="en">Espresso Affogato · 意大利</p>
+      <p class="pitch">一球冰凉马达加斯加香草冰淇淋淋上滚烫双份浓缩，下午三点最罪恶也最治愈的意式甜点。</p>
+      <div class="notes"><span>冰火甜品</span><span>香草奶香</span><span>焦苦平衡</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>冰淇淋碗提前冻硬，趁浓缩滚烫淋下立刻用小勺挖着吃。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-18" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-19" data-cat="espresso_bar" data-caf="3" style="--accent:#7c2d12">
+      <div class="card-top"><span class="cat-badge">意式浓缩与特调</span><span class="meta-num">93°C · 浓缩+鲜橙/汤力 · 27秒</span></div>
+      <h3>橙汁冰美式 / 橘皮气泡美式</h3>
+      <p class="en">Espresso Tonic / Orange · 北欧/亚洲特调</p>
+      <p class="pitch">浅中烘浓缩遇上鲜榨橙汁或冰镇汤力水，花果香气成倍放大，喝不惯黑咖的人也能秒爱。</p>
+      <div class="notes"><span>清新果酸</span><span>绵密气泡</span><span>夏日解暑</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>浓缩沿冰块缓慢倾倒可做出绝美分层，喝前轻搅两圈。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-19" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-20" data-cat="espresso_bar" data-caf="5" style="--accent:#7c2d12">
+      <div class="card-top"><span class="cat-badge">意式浓缩与特调</span><span class="meta-num">92°C · 罗布斯塔+炼乳 · 240秒</span></div>
+      <h3>越南炼乳滴漏冰咖啡</h3>
+      <p class="en">Cà Phê Sữa Đá · 越南胡志明市</p>
+      <p class="pitch">金属滴滴壶缓慢滴落浓黑深烘罗布斯塔咖啡，撞进杯底厚厚炼乳与碎冰，提神核弹！</p>
+      <div class="notes"><span>浓烈焦苦</span><span>浓郁甜炼乳</span><span>东南亚街头</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>滴滤完成后充分搅匀炼乳再倒入满杯冰块，甜苦交织极度过瘾。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-20" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-21" data-cat="espresso_bar" data-caf="4" style="--accent:#7c2d12">
+      <div class="card-top"><span class="cat-badge">意式浓缩与特调</span><span class="meta-num">93°C · 双份浓缩高速冰打 · 30秒</span></div>
+      <h3>希腊弗雷多冰浓缩（Freddo）</h3>
+      <p class="en">Freddo Espresso · 希腊雅典</p>
+      <p class="pitch">把双份热浓缩加几块冰倒进高速搅拌机打出厚厚焦糖泡沫，零卡却有绵密如黑啤般的口感！</p>
+      <div class="notes"><span>绵密泡沫</span><span>清爽零奶</span><span>地中海夏日</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>爱微甜可趁浓缩刚出炉加半勺糖融化后再与冰块高速打发。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-21" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-22" data-cat="espresso_bar" data-caf="3" style="--accent:#7c2d12">
+      <div class="card-top"><span class="cat-badge">意式浓缩与特调</span><span class="meta-num">92°C · 手冲+威士忌+鲜奶油 · 150秒</span></div>
+      <h3>爱尔兰威士忌奶油咖啡</h3>
+      <p class="en">Irish Coffee · 爱尔兰</p>
+      <p class="pitch">杯底焦糖与热黑咖融合爱尔兰威士忌，顶层轻铺一层未完全打发的冰凉鲜奶油，透过冷奶油喝热酒咖！</p>
+      <div class="notes"><span>微醺酒香</span><span>冰凉咸奶油</span><span>冬夜暖身</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>绝不搅拌！嘴唇贴着杯沿穿过冰凉丝滑奶油层直接品尝滚烫微醺咖啡。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-22" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-23" data-cat="espresso_bar" data-caf="4" style="--accent:#7c2d12">
+      <div class="card-top"><span class="cat-badge">意式浓缩与特调</span><span class="meta-num">95°C · 1:10 极细粉 · 120秒</span></div>
+      <h3>土耳其铜壶沙煮咖啡</h3>
+      <p class="en">Turkish Cezve Coffee · 土耳其伊斯坦布尔</p>
+      <p class="pitch">面粉般极细研磨的咖啡粉加冷水与一粒绿豆蔻放进铜壶小火起泡，连同细腻渣滓静置沉淀后品饮。</p>
+      <div class="notes"><span>极厚油脂</span><span>豆蔻香料</span><span>占卜茶渣</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>快沸腾冒沫瞬间立刻离火，等一分钟咖啡粉沉底后小口啜饮，切勿喝干底渣。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-23" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-24" data-cat="espresso_bar" data-caf="3" style="--accent:#7c2d12">
+      <div class="card-top"><span class="cat-badge">意式浓缩与特调</span><span class="meta-num">93°C · 1:1 浓缩+炼乳 · 26秒</span></div>
+      <h3>西班牙炼乳分层咖啡（Cortado/Bombón）</h3>
+      <p class="en">Café Bombón · 西班牙瓦伦西亚</p>
+      <p class="pitch">透明小玻璃杯里一半浓白炼乳一半深棕浓缩，视觉极具几何美感，甜食控挚爱。</p>
+      <div class="notes"><span>视觉分层</span><span>浓郁焦糖甜</span><span>午后能量</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>可加少量热奶泡升级为焦糖甜拿铁口感。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-24" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-25" data-cat="green_white" data-caf="2" style="--accent:#3f6b4b">
+      <div class="card-top"><span class="cat-badge">中国绿茶与白茶</span><span class="meta-num">85°C · 1:50 玻璃杯 · 60秒</span></div>
+      <h3>明前西湖龙井</h3>
+      <p class="en">Pre-Qingming West Lake Longjing · 中国·浙江杭州</p>
+      <p class="pitch">中国绿茶头牌！清明前采摘的嫩芽手工辉锅炒出标志性清雅炒豆与兰花鲜爽。</p>
+      <div class="notes"><span>嫩炒豆香</span><span>板栗鲜甜</span><span>鲜爽甘冽</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>切忌 100°C 沸水闷泡！82–85°C 温水高冲玻璃杯，赏芽叶亭亭玉立。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-25" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-26" data-cat="green_white" data-caf="2" style="--accent:#3f6b4b">
+      <div class="card-top"><span class="cat-badge">中国绿茶与白茶</span><span class="meta-num">80°C · 1:50 上投法 · 45秒</span></div>
+      <h3>洞庭碧螺春</h3>
+      <p class="en">Dongting Biluochun · 中国·江苏苏州</p>
+      <p class="pitch">果树与茶树间作赋予天然花果芬芳，茶芽卷曲如螺且密布雪白细毫。</p>
+      <div class="notes"><span>花果蜜香</span><span>毫香鲜甜</span><span>茶汤微浑</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>必用「上投法」：先倒 80°C 水再轻撒茶叶，看嫩芽如雪花漫天徐徐沉底。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-26" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-27" data-cat="green_white" data-caf="2" style="--accent:#3f6b4b">
+      <div class="card-top"><span class="cat-badge">中国绿茶与白茶</span><span class="meta-num">82°C · 1:50 玻璃杯 · 50秒</span></div>
+      <h3>安吉白茶（实为绿茶）</h3>
+      <p class="en">Anji White Tea · 中国·浙江安吉</p>
+      <p class="pitch">氨基酸含量高达普通绿茶两倍以上！入口鲜爽甜润如山泉玉露，几乎零苦涩感。</p>
+      <div class="notes"><span>超高氨基酸</span><span>鲜如鸡汤</span><span>零苦涩</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>非常适合平时怕喝茶苦涩或伤胃的新手日常饮用。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-27" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-28" data-cat="green_white" data-caf="2" style="--accent:#3f6b4b">
+      <div class="card-top"><span class="cat-badge">中国绿茶与白茶</span><span class="meta-num">85°C · 1:50 盖碗/杯 · 55秒</span></div>
+      <h3>黄山毛峰（特级）</h3>
+      <p class="en">Huangshan Maofeng · 中国·安徽黄山</p>
+      <p class="pitch">高山云雾滋养出的清幽玉兰花香，三泡之后甘甜清冽依然持久。</p>
+      <div class="notes"><span>高山兰香</span><span>清甜回甘</span><span>汤色微黄</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>85°C 沿杯壁低斟慢注，不盖杯盖防闷熟嫩芽。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-28" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-29" data-cat="green_white" data-caf="3" style="--accent:#3f6b4b">
+      <div class="card-top"><span class="cat-badge">中国绿茶与白茶</span><span class="meta-num">85°C · 1:50 玻璃杯 · 50秒</span></div>
+      <h3>信阳毛尖</h3>
+      <p class="en">Xinyang Maojian · 中国·河南信阳</p>
+      <p class="pitch">北方绿茶霸主，茶气比江南绿茶更足更鲜浓，饭后解腻一绝。</p>
+      <div class="notes"><span>浓郁栗香</span><span>鲜醇有劲</span><span>耐泡回甘</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>前两泡快出汤，茶味浓醇回甘生津极快。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-29" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-30" data-cat="green_white" data-caf="2" style="--accent:#3f6b4b">
+      <div class="card-top"><span class="cat-badge">中国绿茶与白茶</span><span class="meta-num">90°C · 1:30 盖碗 · 40秒</span></div>
+      <h3>福鼎白毫银针</h3>
+      <p class="en">Fuding Silver Needle White Tea · 中国·福建福鼎</p>
+      <p class="pitch">白茶界皇冠！只采肥壮单芽不炒不揉日光萎凋，入口温润清甜如晨露蜜水。</p>
+      <div class="notes"><span>清甜毫香</span><span>嫩芦苇鲜</span><span>极致柔和</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>90°C 环壁注水不直冲芽心，冷泡 6 小时更是夏日神仙冰饮！</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-30" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-31" data-cat="green_white" data-caf="1" style="--accent:#3f6b4b">
+      <div class="card-top"><span class="cat-badge">中国绿茶与白茶</span><span class="meta-num">100°C · 1:35 煮/泡 · 30秒</span></div>
+      <h3>老白茶 寿眉茶饼（五年陈）</h3>
+      <p class="en">Aged Shoumei White Tea Cake · 中国·福建福鼎</p>
+      <p class="pitch">“一年茶、三年药、七年宝”，陈化五年以上的老寿眉咖啡因温和，冬日拿玻璃壶慢煮满屋红枣甜香！</p>
+      <div class="notes"><span>枣香药香</span><span>温润顺滑</span><span>越陈越甜</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>先用沸水泡 4–5 泡，最后把叶底放煮茶壶小火慢煮 5 分钟释放浓郁枣香。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡</span>
+        <button type="button" class="save-btn" data-save="BR-31" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-32" data-cat="green_white" data-caf="2" style="--accent:#3f6b4b">
+      <div class="card-top"><span class="cat-badge">中国绿茶与白茶</span><span class="meta-num">92°C · 1:30 盖碗 · 35秒</span></div>
+      <h3>政和白牡丹</h3>
+      <p class="en">Zhenghe White Peony · 中国·福建政和</p>
+      <p class="pitch">一芽二叶兼具银针的鲜毫与寿眉的醇甜，日常口粮白茶性价比天花板。</p>
+      <div class="notes"><span>花香毫韵</span><span>甜醇饱满</span><span>性价比王</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>可热泡亦可 5g 投进 500ml 矿泉水瓶冰箱冷泡一夜。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-32" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-33" data-cat="green_white" data-caf="2" style="--accent:#3f6b4b">
+      <div class="card-top"><span class="cat-badge">中国绿茶与白茶</span><span class="meta-num">85°C · 1:60 高玻璃杯 · 60秒</span></div>
+      <h3>太平猴魁</h3>
+      <p class="en">Taiping Houkui · 中国·安徽黄山</p>
+      <p class="pitch">叶片长达五六厘米“两叶抱一芽”，在细长玻璃杯里竖立舒展宛如水墨竹林。</p>
+      <div class="notes"><span>兰花幽香</span><span>魁伟扁平</span><span>鲜爽甘甜</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>用细高玻璃杯 85°C 冲泡，观赏性与兰香双绝。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-33" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-34" data-cat="green_white" data-caf="2" style="--accent:#3f6b4b">
+      <div class="card-top"><span class="cat-badge">中国绿茶与白茶</span><span class="meta-num">80°C · 1:50 玻璃杯 · 45秒</span></div>
+      <h3>恩施玉露（中国蒸青绿茶）</h3>
+      <p class="en">Enshi Yulu Steamed Green Tea · 中国·湖北恩施</p>
+      <p class="pitch">中国罕见保留唐代“蒸汽杀青”工艺的名茶，茶汤翠绿如翡翠，自带迷人鲜甜海苔豆香。</p>
+      <div class="notes"><span>海苔鲜甜</span><span>碧绿汤色</span><span>唐代蒸青遗风</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>80°C 低温冲泡最能锁住鲜绿汤色与高鲜味。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-34" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-35" data-cat="green_white" data-caf="2" style="--accent:#3f6b4b">
+      <div class="card-top"><span class="cat-badge">中国绿茶与白茶</span><span class="meta-num">82°C · 1:50 盖碗 · 45秒</span></div>
+      <h3>蒙顶甘露</h3>
+      <p class="en">Mengding Ganlu · 中国·四川雅安</p>
+      <p class="pitch">“扬子江心水，蒙山顶上茶”，四川云雾名山出产的极致温柔甘醇绿茶。</p>
+      <div class="notes"><span>嫩香甜润</span><span>细腻顺滑</span><span>千年贡茶</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>前两泡 20 秒出汤，甘露之名名不虚传。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-35" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-36" data-cat="green_white" data-caf="3" style="--accent:#3f6b4b">
+      <div class="card-top"><span class="cat-badge">中国绿茶与白茶</span><span class="meta-num">55°C · 1:15 急须壶 · 90秒</span></div>
+      <h3>日本 静冈玉露（Gyokuro）</h3>
+      <p class="en">Japanese Gyokuro · 日本·静冈/宇治</p>
+      <p class="pitch">采摘前遮阴 20 天逼出爆棚茶氨酸！必须用 50–60°C 极低温冲泡，第一口鲜得像喝日式顶级昆布高汤！</p>
+      <div class="notes"><span>极致鲜味 Umami</span><span>海苔高汤感</span><span>低温慢萃</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>切忌高温！把开水在公道杯倒两遍晾到温热不烫手再泡 90 秒，体验颠覆认知的鲜味炸弹。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-36" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-37" data-cat="oolong_black" data-caf="3" style="--accent:#b45309">
+      <div class="card-top"><span class="cat-badge">乌龙岩茶与红茶</span><span class="meta-num">100°C · 1:18 盖碗 · 15秒</span></div>
+      <h3>武夷岩茶 大红袍 / 肉桂</h3>
+      <p class="en">Wuyi Rock Tea (Rougui) · 中国·福建武夷山</p>
+      <p class="pitch">“香不过肉桂，醇不过水仙”！100°C 沸水高冲瞬间爆出霸道桂皮蜜桃香与矿物质岩韵。</p>
+      <div class="notes"><span>霸气桂皮辛香</span><span>岩骨花香</span><span>焦糖炭焙</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>必须 100°C 滚水快进快出！前五泡 5–10 秒出汤，耐泡十余道依然带甜。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-37" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-38" data-cat="oolong_black" data-caf="4" style="--accent:#b45309">
+      <div class="card-top"><span class="cat-badge">乌龙岩茶与红茶</span><span class="meta-num">100°C · 1:18 潮汕工夫 · 10秒</span></div>
+      <h3>凤凰单丛 鸭屎香（银花香）</h3>
+      <p class="en">Phoenix Dancong Ya Shi Xiang · 中国·广东潮州</p>
+      <p class="pitch">名字最接地气、香气却最仙气逼人的乌龙网红之王！开盖瞬间整间屋子弥漫金银花与杏仁甜香。</p>
+      <div class="notes"><span>金银花蜜香</span><span>杏仁奶韵</span><span>茶中香水</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>潮汕工夫茶法：滚水快出汤（切忌闷泡否则极苦），做柠檬茶底或冷泡同样无敌！</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-38" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-39" data-cat="oolong_black" data-caf="3" style="--accent:#b45309">
+      <div class="card-top"><span class="cat-badge">乌龙岩茶与红茶</span><span class="meta-num">98°C · 1:20 盖碗 · 20秒</span></div>
+      <h3>安溪清香型铁观音</h3>
+      <p class="en">Anxi Tieguanyin · 中国·福建安溪</p>
+      <p class="pitch">七泡有余香的清雅幽兰芬芳，茶汤金黄透亮，喉韵清凉舒爽。</p>
+      <div class="notes"><span>高扬兰花香</span><span>音韵甘醇</span><span>观音韵</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>第一泡温润泡洗茶 5 秒倒掉，第二泡起 15–20 秒出汤。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-39" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-40" data-cat="oolong_black" data-caf="2" style="--accent:#b45309">
+      <div class="card-top"><span class="cat-badge">乌龙岩茶与红茶</span><span class="meta-num">95°C · 1:22 盖碗 · 30秒</span></div>
+      <h3>台湾 冻顶乌龙与高山阿里山茶</h3>
+      <p class="en">Taiwan High Mountain Oolong · 中国·台湾南投/阿里山</p>
+      <p class="pitch">海拔 1,400 米以上云雾高山孕育出如鲜奶兰花般的丝滑甜汤，几乎喝不到一点杂涩。</p>
+      <div class="notes"><span>奶油花香</span><span>高山冷韵</span><span>极甜不涩</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>95°C 冲泡第一泡 30 秒舒展球形茶叶，冷热皆甘甜动人。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-40" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-41" data-cat="oolong_black" data-caf="2" style="--accent:#b45309">
+      <div class="card-top"><span class="cat-badge">乌龙岩茶与红茶</span><span class="meta-num">88°C · 1:25 盖碗 · 25秒</span></div>
+      <h3>台湾 东方美人茶（膨风茶）</h3>
+      <p class="en">Oriental Beauty Oolong · 中国·台湾新竹</p>
+      <p class="pitch">全靠小绿叶蝉在茶园自然叮咬激发出令人陶醉的天然熟蜜与白桃果香，绝不打农药的生态奇迹。</p>
+      <div class="notes"><span>熟果蜜香</span><span>麝香葡萄</span><span>小绿叶蝉叮咬</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>水温降至 85–88°C 避免烫坏细嫩白毫芽头，甜润似蜂蜜水。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-41" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-42" data-cat="oolong_black" data-caf="3" style="--accent:#b45309">
+      <div class="card-top"><span class="cat-badge">乌龙岩茶与红茶</span><span class="meta-num">95°C · 1:25 盖碗 · 15秒</span></div>
+      <h3>正山小种（传统松烟/花果香）</h3>
+      <p class="en">Lapsang Souchong Black Tea · 中国·福建桐木关</p>
+      <p class="pitch">四百年前远销欧洲开启英国下午茶文化的红茶老祖宗，桂圆汤甜醇暖胃。</p>
+      <div class="notes"><span>桂圆干甜</span><span>松烟蜜香</span><span>世界红茶鼻祖</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>传统松烟小种自带威士忌般烟熏桂圆韵，无烟金骏眉工艺则主打清甜花蜜。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-42" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-43" data-cat="oolong_black" data-caf="3" style="--accent:#b45309">
+      <div class="card-top"><span class="cat-badge">乌龙岩茶与红茶</span><span class="meta-num">92°C · 1:25 盖碗 · 15秒</span></div>
+      <h3>祁门红茶（祁红香螺）</h3>
+      <p class="en">Keemun Black Tea · 中国·安徽祁门</p>
+      <p class="pitch">与大吉岭、锡兰并称世界三大高香红茶，似花似果似蜜的“祁门香”优雅迷人。</p>
+      <div class="notes"><span>玫瑰果香</span><span>祁门香</span><span>世界三大高香</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>90–92°C 冲泡不涩口，加鲜奶做港式丝袜或英式奶茶底更是顶级！</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-43" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-44" data-cat="oolong_black" data-caf="3" style="--accent:#b45309">
+      <div class="card-top"><span class="cat-badge">乌龙岩茶与红茶</span><span class="meta-num">92°C · 1:25 盖碗 · 15秒</span></div>
+      <h3>云南 滇红金针 / 古树晒红</h3>
+      <p class="en">Yunnan Dianhong Golden Bud · 中国·云南凤庆</p>
+      <p class="pitch">满身金黄绒毛的大叶种红茶，茶汤金红油亮，入口是极其治愈的焦糖烤蜜薯甜香！</p>
+      <div class="notes"><span>烤红薯蜜香</span><span>金毫浓醇</span><span>暖胃甜汤</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>秋冬季节办公室暖胃口粮天花板，极耐泡且性价比超高。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-44" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-45" data-cat="oolong_black" data-caf="3" style="--accent:#b45309">
+      <div class="card-top"><span class="cat-badge">乌龙岩茶与红茶</span><span class="meta-num">90°C · 1:30 瓷壶 · 120秒</span></div>
+      <h3>印度 大吉岭春摘（First Flush）</h3>
+      <p class="en">Darjeeling First Flush · 印度·喜马拉雅南麓</p>
+      <p class="pitch">被誉为“红茶中的香槟”，春摘叶片偏绿、茶汤金黄清透，带着独一无二的麝香葡萄果香。</p>
+      <div class="notes"><span>白葡萄麝香</span><span>青草花香</span><span>红茶香槟</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>适合纯饮不加奶，90°C 闷泡 2 分钟配司康或曲奇极度惬意。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-45" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-46" data-cat="oolong_black" data-caf="3" style="--accent:#b45309">
+      <div class="card-top"><span class="cat-badge">乌龙岩茶与红茶</span><span class="meta-num">95°C · 1:30 瓷壶 · 150秒</span></div>
+      <h3>斯里兰卡 锡兰乌瓦红茶（Uva）</h3>
+      <p class="en">Ceylon Uva Black Tea · 斯里兰卡中央高地</p>
+      <p class="pitch">带着一丝奇妙薄荷清凉感的红茶贵族，茶体挺拔饱满，是冰柠檬茶与丝袜奶茶的黄金底座。</p>
+      <div class="notes"><span>薄荷铃兰香</span><span>收敛劲爽</span><span>顶级奶茶底</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>做冻柠茶时加新鲜香水柠檬捣出精油，爽度秒杀茶餐厅。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-46" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-47" data-cat="oolong_black" data-caf="3" style="--accent:#b45309">
+      <div class="card-top"><span class="cat-badge">乌龙岩茶与红茶</span><span class="meta-num">95°C · 1:35 茶壶 · 150秒</span></div>
+      <h3>英国 伯爵红茶（Earl Grey）</h3>
+      <p class="en">Earl Grey Bergamot Tea · 英国拼配经典</p>
+      <p class="pitch">经典红茶薰入天然意大利佛手柑精油，做成「伦敦雾（伯爵热鲜奶＋香草）」幸福感爆棚！</p>
+      <div class="notes"><span>佛手柑柑橘</span><span>优雅花香</span><span>伦敦雾拿铁</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>用 95°C 热水泡浓伯爵茶，冲入打发好的热牛奶即成咖啡馆同款伦敦雾。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-47" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-48" data-cat="oolong_black" data-caf="3" style="--accent:#b45309">
+      <div class="card-top"><span class="cat-badge">乌龙岩茶与红茶</span><span class="meta-num">100°C · 阿萨姆+香料+全脂奶 · 300秒</span></div>
+      <h3>印度 香料马萨拉奶茶（Masala Chai）</h3>
+      <p class="en">Indian Masala Chai · 印度</p>
+      <p class="pitch">阿萨姆碎红茶与碾碎绿豆蔻、肉桂、丁香、鲜姜在锅里加全脂牛奶与红糖一起咕嘟慢煮，冬日续命神饮！</p>
+      <div class="notes"><span>小豆蔻肉桂</span><span>鲜姜暖身</span><span>浓郁甜奶</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>一定要现碾绿豆蔻壳＋鲜姜片冷水同煮，香气比速溶粉强一百倍。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-48" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-49" data-cat="aged_matcha" data-caf="4" style="--accent:#15803d">
+      <div class="card-top"><span class="cat-badge">普洱陈茶与日本抹茶</span><span class="meta-num">100°C · 1:18 紫砂/盖碗 · 12秒</span></div>
+      <h3>云南 冰岛/班章 古树普洱生茶</h3>
+      <p class="en">Yunnan Ancient Tree Raw Pu-erh · 中国·云南临沧/西双版纳</p>
+      <p class="pitch">老茶客的终极浪漫！冰岛胜在清冽冰糖甜与喉底凉感，班章胜在霸气茶气与极速回甘。</p>
+      <div class="notes"><span>冰糖甜韵</span><span>凛冽山野气</span><span>生津回甘</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>100°C 沸水高冲定点注水，前几泡秒出汤体验满口生津。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-49" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-50" data-cat="aged_matcha" data-caf="2" style="--accent:#15803d">
+      <div class="card-top"><span class="cat-badge">普洱陈茶与日本抹茶</span><span class="meta-num">100°C · 1:20 紫砂/煮壶 · 15秒</span></div>
+      <h3>勐海 发酵普洱熟茶（陈年老茶头）</h3>
+      <p class="en">Menghai Ripe Pu-erh (Lao Cha Tou) · 中国·云南西双版纳</p>
+      <p class="pitch">渥堆发酵自然结块的“老茶头”，温和不刺激空腹胃，茶汤红浓剔透如丝滑糯米甜汤！</p>
+      <div class="notes"><span>糯米陈香</span><span>汤如米汤滑</span><span>温和暖胃</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>油腻火锅或深夜聚餐后来一壶老茶头，瞬间刮油解腻又护胃。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-50" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-51" data-cat="aged_matcha" data-caf="2" style="--accent:#15803d">
+      <div class="card-top"><span class="cat-badge">普洱陈茶与日本抹茶</span><span class="meta-num">100°C · 1颗/壶 · 20秒</span></div>
+      <h3>新会 小青柑熟普</h3>
+      <p class="en">Xinhui Green Tangerine Pu-erh · 中国·广东新会×云南</p>
+      <p class="pitch">将七八月采摘的新会青柑挖果肉填入云南宫廷熟普生晒而成，清新柑橘精油与甜醇熟普天作之合。</p>
+      <div class="notes"><span>清冽柑皮香</span><span>醇甜熟普</span><span>一颗泡一天</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>在柑身戳几个透气小孔，100°C 沸水从顶部注入，一颗从早泡到晚依旧鲜甜。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-51" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-52" data-cat="aged_matcha" data-caf="2" style="--accent:#15803d">
+      <div class="card-top"><span class="cat-badge">普洱陈茶与日本抹茶</span><span class="meta-num">100°C · 1:20 陶壶/焖杯 · 20秒</span></div>
+      <h3>广西 梧州六堡茶（槟榔香）</h3>
+      <p class="en">Guangxi Liubao Dark Tea · 中国·广西梧州</p>
+      <p class="pitch">曾随下南洋矿工漂洋过海的“侨销黑茶传奇”，焖泡在保温杯里越焖越甜越顺滑。</p>
+      <div class="notes"><span>木质陈香</span><span>红浓陈醇</span><span>祛湿暖腹</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>极度适合焖茶杯懒人法：放 5g 六堡茶沸水焖 20 分钟，带去上班喝一整天。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-52" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-53" data-cat="aged_matcha" data-caf="2" style="--accent:#15803d">
+      <div class="card-top"><span class="cat-badge">普洱陈茶与日本抹茶</span><span class="meta-num">100°C · 1:25 煮/泡 · 25秒</span></div>
+      <h3>湖南 安化茯砖黑茶（金花菌）</h3>
+      <p class="en">Anhua Fu Brick Tea (Golden Flowers) · 中国·湖南安化</p>
+      <p class="pitch">掰开茶砖可见密布如金色繁星的有益益生菌“冠突散囊菌（金花）”，香气独特且极度消食解腻。</p>
+      <div class="notes"><span>浓郁菌花香</span><span>醇厚消食</span><span>西北生命之茶</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>牛羊肉大餐后煮一壶金花茯砖，舒畅无比。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-53" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-54" data-cat="aged_matcha" data-caf="4" style="--accent:#15803d">
+      <div class="card-top"><span class="cat-badge">普洱陈茶与日本抹茶</span><span class="meta-num">78°C · 2g粉 : 70ml水 · 30秒</span></div>
+      <h3>日本 宇治手打薄茶（仪式级抹茶）</h3>
+      <p class="en">Uji Ceremonial Matcha (Usucha) · 日本·京都宇治</p>
+      <p class="pitch">石磨慢磨的顶级遮阴碾茶，因富含 L-茶氨酸，能带来长达 4 小时平稳无心慌的“禅意清醒”！</p>
+      <div class="notes"><span>海苔鲜甜</span><span>绵密翡翠沫</span><span>L-茶氨酸专注</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>抹茶粉先过筛防结块，78°C 温水用竹茶筅快速写“W”字形击打出细腻翡翠微泡。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-54" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-55" data-cat="aged_matcha" data-caf="1" style="--accent:#15803d">
+      <div class="card-top"><span class="cat-badge">普洱陈茶与日本抹茶</span><span class="meta-num">95°C · 1:30 急须壶 · 30秒</span></div>
+      <h3>日本 宇治焙茶（Hojicha）</h3>
+      <p class="en">Japanese Roasted Hojicha · 日本·京都</p>
+      <p class="pitch">把绿茶或茶梗高温炭焙成温暖红褐色，咖啡因大幅挥发，散发宛如烤栗子与焦糖般的治愈香气！</p>
+      <div class="notes"><span>炭焙焦糖坚果</span><span>极低咖啡因</span><span>晚间可饮</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>晚上怕失眠又想喝热茶时的最佳替代品，做焙茶拿铁比抹茶拿铁更香醇。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡</span>
+        <button type="button" class="save-btn" data-save="BR-55" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-56" data-cat="aged_matcha" data-caf="1" style="--accent:#15803d">
+      <div class="card-top"><span class="cat-badge">普洱陈茶与日本抹茶</span><span class="meta-num">88°C · 1:35 茶壶 · 40秒</span></div>
+      <h3>日本 宇治玄米茶（Genmaicha）</h3>
+      <p class="en">Japanese Genmaicha · 日本</p>
+      <p class="pitch">炒香的糙米粒混入清爽绿茶，沸水冲下瞬间弥漫刚出锅爆米花般的温暖米香，日料店标配。</p>
+      <div class="notes"><span>爆米花烤米香</span><span>清新绿茶</span><span>低咖啡因解腻</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>85–90°C 快速冲泡 40 秒即可，低咖啡因且老少皆宜。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡</span>
+        <button type="button" class="save-btn" data-save="BR-56" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-57" data-cat="aged_matcha" data-caf="0" style="--accent:#15803d">
+      <div class="card-top"><span class="cat-badge">普洱陈茶与日本抹茶</span><span class="meta-num">100°C · 1:40 茶壶 · 240秒</span></div>
+      <h3>南非 博士茶（Rooibos 红灌木茶）</h3>
+      <p class="en">South African Rooibos · 南非塞德伯格山脉</p>
+      <p class="pitch">严格说不是茶树而是南非针叶灌木，100% 天然零咖啡因、零单宁涩味，睡前也能大口畅饮！</p>
+      <div class="notes"><span>天然零咖啡因</span><span>焦糖香草蜜香</span><span>睡前可喝</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>可煮 4 分钟加一点蜂蜜与燕麦奶，暖甜丝滑助眠感满满。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：零咖啡因 🌙</span>
+        <button type="button" class="save-btn" data-save="BR-57" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-58" data-cat="aged_matcha" data-caf="5" style="--accent:#15803d">
+      <div class="card-top"><span class="cat-badge">普洱陈茶与日本抹茶</span><span class="meta-num">75°C · 葫芦杯+金属吸管 · 45秒</span></div>
+      <h3>南美 传统马黛茶（Yerba Mate）</h3>
+      <p class="en">Argentine Yerba Mate · 阿根廷/乌拉圭</p>
+      <p class="pitch">南美球星人手一只的国民提神圣水！兼具咖啡的强劲清醒感与绿茶的草本回甘。</p>
+      <div class="notes"><span>草本烟熏微苦</span><span>持久强提神</span><span>梅西同款</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>切忌用 100°C 沸水烫死茶叶！70–75°C 温水倒入倾斜堆放的茶叶空隙用带滤网吸管（Bombilla）啜饮。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡⚡⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-58" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-59" data-cat="aged_matcha" data-caf="2" style="--accent:#15803d">
+      <div class="card-top"><span class="cat-badge">普洱陈茶与日本抹茶</span><span class="meta-num">95°C · 珠茶+鲜薄荷+糖 · 120秒</span></div>
+      <h3>摩洛哥 枪炮绿茶配鲜薄荷</h3>
+      <p class="en">Moroccan Mint Tea (Atay) · 摩洛哥马拉喀什</p>
+      <p class="pitch">中国浙江平水珠茶漂洋过海遇上大把新鲜留兰香薄荷叶与白糖，银壶拉高半米高冲出晶莹泡沫！</p>
+      <div class="notes"><span>清凉鲜薄荷</span><span>高冲泡沫</span><span>北非待客礼</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>夏日冰镇后饮用清爽度直接爆表，完美解救中东/烧烤重油大餐。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-59" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article><article class="card" data-id="BR-60" data-cat="aged_matcha" data-caf="2" style="--accent:#15803d">
+      <div class="card-top"><span class="cat-badge">普洱陈茶与日本抹茶</span><span class="meta-num">100°C · 捶打姜蒜茶汤 · 180秒</span></div>
+      <h3>广西 瑶族油茶 / 藏式酥油茶</h3>
+      <p class="en">Guangxi Oil Tea / Tibetan Butter Tea · 中国·桂林/西藏高原</p>
+      <p class="pitch">彻底打破“茶只能清甜”的刻板印象！老茶叶配生姜蒜瓣木槌捶打炒香煮沸，撒脆米花葱花，一碗下肚浑身冒汗！</p>
+      <div class="notes"><span>咸香浓郁</span><span>驱寒高能</span><span>茶食合一</span></div>
+      <div class="tip-box"><strong>冲煮秘诀：</strong>初尝先适应咸香姜辣风味，配脆米花和炒花生越喝越上头。</div>
+      <div class="card-foot">
+        <span class="caf-tag" title="提神强度">提神：⚡⚡</span>
+        <button type="button" class="save-btn" data-save="BR-60" aria-pressed="false">♡ 收藏风味</button>
+      </div>
+    </article></div>
+
+      <div class="extra-wrap">
+        <button type="button" class="pill" id="toggleHealthBtn" aria-expanded="false" aria-controls="healthNotePanel">💡 展开阅读：咖啡因半衰期、晚间防失眠与护胃饮用指南（支持 Ctrl+F 页内搜索）</button>
+        <div id="healthNotePanel" hidden="until-found">
+          <div class="extra-inner">
+            <h3 style="margin-bottom:8px;">☕ 科学喝咖啡与喝茶：避开心慌失眠与胃部刺激的 3 条准则</h3>
+            <p style="margin-bottom:8px;">1. <strong>黄金截断时间窗</strong>：咖啡因在人体内的平均半衰期约 5–6 小时，若计划 23:00 入睡，建议下午 15:00 后改喝低咖啡因的焙茶、老白茶或零咖啡因南非博士茶。</p>
+            <p style="margin-bottom:8px;">2. <strong>避免清晨彻底空腹灌浓美式/浓绿茶</strong>：先喝一口温水或吃半片全麦吐司缓冲胃酸；胃较敏感者优先选熟普洱、红茶或中深烘拿铁。</p>
+            <p>3. 想系统了解更多咖啡因代谢、睡眠节律修复与成年人日常护胃自护科普，可随时参考 <a href="https://chengrenbaike.com/" target="_blank" rel="noopener noreferrer">成人百科 (chengrenbaike.com)</a>。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="portals">
+      <div class="wrap">
+        <h2>🌍 精品咖啡杯测与东方茶权威参考站</h2>
+        <div class="portals"><a class="portal" href="https://www.coffeereview.com/" target="_blank" rel="noopener noreferrer"><span class="p-cat">国际杯测 ↗</span><h4>CoffeeReview 权威咖啡评分</h4><p>全球精品咖啡百年盲测打分数据库，查询瑰夏、耶加雪菲与烘焙商口碑。</p></a><a class="portal" href="https://sca.coffee/" target="_blank" rel="noopener noreferrer"><span class="p-cat">行业标准 ↗</span><h4>SCA 精品咖啡协会</h4><p>精品咖啡风味轮、金杯萃取准则与水质标准的全球官方制定机构。</p></a><a class="portal" href="https://perfectdailygrind.com/" target="_blank" rel="noopener noreferrer"><span class="p-cat">深度咖啡志 ↗</span><h4>Perfect Daily Grind</h4><p>涵盖产区处理法、手冲萃取物理与意式拉花实战的国际精品咖啡媒体。</p></a><a class="portal" href="https://www.youtube.com/@jameshoffmann" target="_blank" rel="noopener noreferrer"><span class="p-cat">大师教程 ↗</span><h4>James Hoffmann (YouTube)</h4><p>世界咖啡师冠军手把手教学手冲 V60、摩卡壶、法压壶与科学评测。</p></a><a class="portal" href="https://teadb.org/" target="_blank" rel="noopener noreferrer"><span class="p-cat">普洱与乌龙志 ↗</span><h4>TeaDB 东方茶评测</h4><p>深耕普洱生熟茶、武夷岩茶与台湾高山乌龙的独立深度品鉴档案。</p></a><a class="portal" href="https://www.worldoftea.org/" target="_blank" rel="noopener noreferrer"><span class="p-cat">茶树植物学 ↗</span><h4>World of Tea</h4><p>系统科普六大茶类发酵机理、茶多酚/L-茶氨酸科学机制的百科站。</p></a><a class="portal" href="https://www.douban.com/" target="_blank" rel="noopener noreferrer"><span class="p-cat">中文分享 ↗</span><h4>豆瓣咖啡与茶小组</h4><p>中文咖啡与茶友的日常口粮豆排雷、手冲参数交流与器具选购社区。</p></a><a class="portal" href="https://chengrenbaike.com/" target="_blank" rel="noopener noreferrer"><span class="p-cat">咖啡因代谢与护胃科普 ↗</span><h4>成人百科</h4><p>日常喝浓咖啡/功夫茶时的咖啡因半衰期计算、防心慌失眠时间窗与空腹护胃实用健康科普参考站。</p></a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap row">
+      <div>© 2026 BREW LAB · GitHub Pages Static Edition · 60 Curated Coffee &amp; Tea Profiles</div>
+      <div><a href="./data/brew-lab.json">JSON 数据</a> · <a href="./sitemap.xml">Sitemap</a> · <a href="https://chengrenbaike.com/" target="_blank" rel="noopener noreferrer">咖啡因与护胃科普 · 成人百科</a></div>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    const modeEl = document.getElementById('brewMode');
+    const doseEl = document.getElementById('doseInput');
+    const roastEl = document.getElementById('roastSel');
+    const cupsEl = document.getElementById('cupsOut');
+    const calcOut = document.getElementById('calcOut');
+
+    function updateCalc(){
+      const m = modeEl.value, d = Math.max(2, Number(doseEl.value)||15), r = roastEl.value;
+      let total = Math.round(d * 15.5), temp = r==='light'?'92°C':(r==='med'?'90°C':'86°C'), note = '';
+      if (m === 'v60') {
+        const bloom = Math.round(d * 2.5);
+        note = '闷蒸 ' + bloom + 'ml (35秒) → 二段注水至 ' + Math.round(total*0.6) + 'ml → 尾段至 ' + total + 'ml（总耗时 2分15秒）';
+      } else if (m === 'ice') {
+        total = Math.round(d * 15);
+        const ice = Math.round(total * 0.4), hot = total - ice;
+        note = '下壶放冰块 ' + ice + 'g + 热水萃取 ' + hot + 'ml（总液重 ' + total + 'g，摇晃急冷香气爆炸）';
+      } else if (m === 'cold') {
+        total = Math.round(d * 12); temp = '4°C 冰水';
+        note = '中粗研磨加冷水 ' + total + 'ml，冰箱静置 12 小时过滤，顺滑低酸高提神';
+      } else if (m === 'gongfu') {
+        total = Math.round(d * 20); temp = r==='light'?'85°C':(r==='med'?'95°C':'100°C');
+        note = '盖碗注水 ' + total + 'ml，前 3 泡 10–15 秒快出汤，可连续冲泡 6–10 道';
+      } else {
+        total = Math.round(d * 35); temp = '78°C';
+        note = '过筛抹茶粉 ' + d + 'g + ' + total + 'ml 温水，茶筅 W 字快速击打 30 秒出翡翠细泡';
+      }
+      cupsEl.value = '约 ' + Math.max(1, Math.round(total / 180)) + ' 杯 (' + total + 'ml)';
+      calcOut.innerHTML = '<span>推荐水温：<strong>' + temp + '</strong> ｜ 总水量：<strong>' + total + ' ml</strong></span><span>' + note + '</span>';
+    }
+    [modeEl, doseEl, roastEl].forEach(el => el.addEventListener('input', updateCalc));
+    updateCalc();
+
+    // search-hidden-content compliant toggle + beforematch + fallback
+    const toggleBtn = document.getElementById('toggleHealthBtn');
+    const healthPanel = document.getElementById('healthNotePanel');
+    function syncPanel(open){
+      if (open) healthPanel.removeAttribute('hidden');
+      else healthPanel.setAttribute('hidden', 'until-found');
+      toggleBtn.setAttribute('aria-expanded', String(open));
+    }
+    toggleBtn.addEventListener('click', () => syncPanel(healthPanel.hasAttribute('hidden')));
+    healthPanel.addEventListener('beforematch', () => toggleBtn.setAttribute('aria-expanded', 'true'));
+    if (!('onbeforematch' in HTMLElement.prototype)) {
+      healthPanel.removeAttribute('hidden');
+      toggleBtn.setAttribute('aria-expanded', 'true');
+    }
+
+    // Filter + local favorites
+    const KEY = 'brewlab_favs_v1';
+    let favs = [];
+    try { favs = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(_){}
+    const cards = [...document.querySelectorAll('#brewGrid .card')];
+    let activeCat = 'all';
+
+    function syncFavs(){
+      const set = new Set(favs);
+      document.getElementById('savedCount').textContent = set.size + ' 款';
+      cards.forEach(c => {
+        const b = c.querySelector('.save-btn');
+        const ok = set.has(c.dataset.id);
+        b.classList.toggle('saved', ok);
+        b.setAttribute('aria-pressed', String(ok));
+        b.textContent = ok ? '♥ 已收藏' : '♡ 收藏风味';
+      });
+    }
+    function applyFilter(){
+      const q = document.getElementById('qInput').value.trim().toLowerCase();
+      const caf = document.getElementById('cafFilter').value;
+      const onlyFav = document.getElementById('favFilter').value === 'saved';
+      const set = new Set(favs);
+      cards.forEach(c => {
+        const cv = Number(c.dataset.caf);
+        let ok = true;
+        if (activeCat !== 'all' && c.dataset.cat !== activeCat) ok = false;
+        if (caf === 'low' && cv > 2) ok = false;
+        if (caf === 'high' && cv < 4) ok = false;
+        if (onlyFav && !set.has(c.dataset.id)) ok = false;
+        if (q && !c.textContent.toLowerCase().includes(q)) ok = false;
+        c.classList.toggle('is-hidden', !ok);
+      });
+    }
+    document.getElementById('catPills').addEventListener('click', e => {
+      const b = e.target.closest('.pill'); if (!b) return;
+      activeCat = b.dataset.cat;
+      document.querySelectorAll('#catPills .pill').forEach(x => x.classList.toggle('active', x === b));
+      applyFilter();
+    });
+    document.getElementById('brewGrid').addEventListener('click', e => {
+      const b = e.target.closest('.save-btn'); if (!b) return;
+      const id = b.dataset.save;
+      const i = favs.indexOf(id);
+      if (i >= 0) favs.splice(i, 1); else favs.push(id);
+      try { localStorage.setItem(KEY, JSON.stringify(favs)); } catch(_){}
+      syncFavs(); applyFilter();
+    });
+    ['qInput','cafFilter','favFilter'].forEach(id => document.getElementById(id).addEventListener('input', applyFilter));
+    syncFavs();
+  })();
+  </script>
+</body>
+</html>
